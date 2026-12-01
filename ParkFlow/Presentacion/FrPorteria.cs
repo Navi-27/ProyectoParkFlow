@@ -1,4 +1,4 @@
-using MySqlConnector;
+﻿using MySqlConnector;
 using ParkFlow.Infraestructure;
 using ParkFlow.Logica;
 using ParkFlow.Persistence;
@@ -12,6 +12,7 @@ namespace ParkFlow.Presentacion
         public FrPorteria()
         {
             InitializeComponent();
+            Estilo.Aplicar(this);
         }
 
         private RepositoryVehiculos? _vehiculos;

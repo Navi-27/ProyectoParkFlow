@@ -118,41 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnAgregar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAS
-        cQAAEnEB89x6jgAAAOZJREFUSEvllNENAkEIRCnBEizBEizBkuzAkizBUixBM8nOhbDAXPa+jC/h54Bj
-        Wdgx+wcuZvY0s0+w1/Atc01+Wtk5JiseLvk9ikVuocg9BlQgkEl7rgAxjMfBWtAqg0/R2YBY5mXdbqiT
-        05/hZ5biW61QfsyrPCDWDk4Mr0IV4OCx1hMqGRyKyRz8pizLmcgc8UeVZTkTpcNxKIZ60+1xmTzgkLEw
-        E1xTrFqFKkB/uqZABXQFvAqU+Ne4KhVSWb2SVp14vAIsKSose93oltIAk0oa8XeqrNs8Ca6AOuUNa73n
-        Cn+cL9V5kMXOS2HkAAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="btnActualizar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAS
-        cQAAEnEB89x6jgAAAIhJREFUSEvtld0JgDAMhDOKIziiGziyEqESQq+XROpTPzgQvJ9SHxRZJNlE5Cro
-        8EUIH8woNNLMGfbMiB3wJ+ypER6pDih2BPJlwGYgvw5UoHlqIND8yHCa9/rcY5R/QAZbPhpB+Rdk8OXM
-        B0EGX8x8EGSYfkXK1I8cheb9NVQFqf5wrLRjEecGZS24t29UvAAAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="btnEliminar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAS
-        cQAAEnEB89x6jgAAAGBJREFUSEvtjDEKgEAQxO4p/v+Tio1FVGIOywtsEZjsGIuf2F9uCj6ppzCo94k0
-        ntjnoO5vQXWFQXWFQXWFQXWFQXWFQXWFQXWFQXWFQXWlBnWfg7q/gnqf2R5iu7NZdA4fG5epGtDjAQAA
-        AABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="btnLimpiar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAS
-        cQAAEnEB89x6jgAAALNJREFUSEvtlI0Jg1AMhDOCI3SEjtgNOkJH6AgdoaN0BOXEg2saNamKCH4QFF/e
-        nXk/MTs5Ci8za108fdK/vANxDZgv5u4/mNlDTD5+cE3KldyGqECTWSDM5IoJlnB241W8YtIMT63iIuM9
-        kXjGhPOuks/3r3npREfpx1gWEwDLnyIy+RFXsFFIis7+GOXDoVVkgXBKHGjv2Qxcf5qgLXgqSzhK1EU1
-        0AhXgRuvke49J/vSAa+KYQX8Bm+PAAAAAElFTkSuQmCC
-</value>
-  </data>
   <metadata name="colDocumento.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>

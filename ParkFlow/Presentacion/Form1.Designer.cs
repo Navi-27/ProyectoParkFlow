@@ -40,39 +40,49 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.BackColor = Color.White;
+            menuStrip1.Font = new Font("Segoe UI", 10F);
             menuStrip1.ImageScalingSize = new Size(24, 24);
             menuStrip1.Items.AddRange(new ToolStripItem[] { listaResidentesToolStripMenuItem, porteriaToolStripMenuItem, visitasToolStripMenuItem, mapaToolStripMenuItem, cerrarSesionToolStripMenuItem, reportesToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(7, 3, 0, 3);
-            menuStrip1.Size = new Size(914, 34);
+            menuStrip1.Padding = new Padding(24, 0, 16, 0);
+            menuStrip1.Size = new Size(914, 52);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
             // listaResidentesToolStripMenuItem
             // 
+            listaResidentesToolStripMenuItem.Margin = new Padding(0, 0, 8, 0);
             listaResidentesToolStripMenuItem.Name = "listaResidentesToolStripMenuItem";
+            listaResidentesToolStripMenuItem.Padding = new Padding(10, 13, 10, 13);
             listaResidentesToolStripMenuItem.Size = new Size(128, 28);
             listaResidentesToolStripMenuItem.Text = "Lista Residentes";
             listaResidentesToolStripMenuItem.Click += listaResidentesToolStripMenuItem_Click;
             // 
             // porteriaToolStripMenuItem
             // 
+            porteriaToolStripMenuItem.Margin = new Padding(0, 0, 8, 0);
             porteriaToolStripMenuItem.Name = "porteriaToolStripMenuItem";
+            porteriaToolStripMenuItem.Padding = new Padding(10, 13, 10, 13);
             porteriaToolStripMenuItem.Size = new Size(74, 28);
             porteriaToolStripMenuItem.Text = "Portería";
             porteriaToolStripMenuItem.Click += porteriaToolStripMenuItem_Click;
             // 
             // visitasToolStripMenuItem
             // 
+            visitasToolStripMenuItem.Margin = new Padding(0, 0, 8, 0);
             visitasToolStripMenuItem.Name = "visitasToolStripMenuItem";
+            visitasToolStripMenuItem.Padding = new Padding(10, 13, 10, 13);
             visitasToolStripMenuItem.Size = new Size(65, 28);
             visitasToolStripMenuItem.Text = "Visitas";
             visitasToolStripMenuItem.Click += visitasToolStripMenuItem_Click;
             // 
             // mapaToolStripMenuItem
             // 
+            mapaToolStripMenuItem.Margin = new Padding(0, 0, 8, 0);
             mapaToolStripMenuItem.Name = "mapaToolStripMenuItem";
+            mapaToolStripMenuItem.Padding = new Padding(10, 13, 10, 13);
             mapaToolStripMenuItem.Size = new Size(128, 28);
             mapaToolStripMenuItem.Text = "Mapa de plazas";
             mapaToolStripMenuItem.Click += mapaToolStripMenuItem_Click;
@@ -90,7 +100,9 @@
             // 
             // reportesToolStripMenuItem
             // 
+            reportesToolStripMenuItem.Margin = new Padding(0, 0, 8, 0);
             reportesToolStripMenuItem.Name = "reportesToolStripMenuItem";
+            reportesToolStripMenuItem.Padding = new Padding(10, 13, 10, 13);
             reportesToolStripMenuItem.Size = new Size(82, 28);
             reportesToolStripMenuItem.Text = "Reportes";
             reportesToolStripMenuItem.Click += reportesToolStripMenuItem_Click;
@@ -102,10 +114,12 @@
             ClientSize = new Size(914, 600);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;
+            MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 4, 3, 4);
             Name = "Form1";
             Text = "Form1";
             WindowState = FormWindowState.Maximized;
+            MdiChildActivate += Form1_MdiChildActivate;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

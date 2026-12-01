@@ -13,6 +13,7 @@ namespace ParkFlow.Presentacion
         public FrLogin()
         {
             InitializeComponent();
+            Estilo.Aplicar(this);
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)

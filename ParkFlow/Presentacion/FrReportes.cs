@@ -20,7 +20,7 @@ namespace ParkFlow.Presentacion
         public FrReportes()
         {
             InitializeComponent();
-        
+            Estilo.Aplicar(this);
         }
         private RepositoryVehiculos? _vehiculos;
         private RepositoryPersonas? _personas;
@@ -290,6 +290,7 @@ namespace ParkFlow.Presentacion
         private async void btnGenerar_Click(object sender, EventArgs e)
         {
             btnGenerar.Enabled = false;
+            LimpiarReporte();
             Bitmap foto = new Bitmap(pnlDerecha.Width, pnlDerecha.Height);
             pnlDerecha.DrawToBitmap(foto, new Rectangle(0, 0, foto.Width, foto.Height));
             using (Graphics g = Graphics.FromImage(foto))
@@ -333,11 +334,6 @@ namespace ParkFlow.Presentacion
                 pnlProgress.BackgroundImage = null;
             }
 
-        }
-
-        private void lstReportes_MouseClick(object sender, MouseEventArgs e)
-        {
-            LimpiarReporte();
         }
     }
 }

@@ -1,4 +1,4 @@
-namespace ParkFlow.Presentacion
+﻿namespace ParkFlow.Presentacion
 {
     partial class FrVehiculos
     {
@@ -28,164 +28,324 @@ namespace ParkFlow.Presentacion
         /// </summary>
         private void InitializeComponent()
         {
-            gbDatos = new GroupBox();
+            tlpPrincipal = new TableLayoutPanel();
+            lblTituloPagina = new Label();
+            pnlFormulario = new Panel();
+            tlpCampos = new TableLayoutPanel();
             lblPlaca = new Label();
+            pnlPlaca = new Panel();
             txtPlaca = new TextBox();
             lblTipo = new Label();
+            pnlTipo = new Panel();
             cmbTipo = new ComboBox();
             lblMarca = new Label();
+            pnlMarca = new Panel();
             txtMarca = new TextBox();
             lblModelo = new Label();
+            pnlModelo = new Panel();
             txtModelo = new TextBox();
-            btnNuevo = new Button();
             btnGuardar = new Button();
+            btnNuevo = new Button();
             btnEliminar = new Button();
+            pnlLista = new Panel();
             dgvVehiculos = new DataGridView();
             colPlaca = new DataGridViewTextBoxColumn();
             colTipo = new DataGridViewTextBoxColumn();
             colMarca = new DataGridViewTextBoxColumn();
             colModelo = new DataGridViewTextBoxColumn();
             btnCerrar = new Button();
-            gbDatos.SuspendLayout();
+            tlpPrincipal.SuspendLayout();
+            pnlFormulario.SuspendLayout();
+            tlpCampos.SuspendLayout();
+            pnlPlaca.SuspendLayout();
+            pnlTipo.SuspendLayout();
+            pnlMarca.SuspendLayout();
+            pnlModelo.SuspendLayout();
+            pnlLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvVehiculos).BeginInit();
             SuspendLayout();
             // 
-            // gbDatos
+            // tlpPrincipal
             // 
-            gbDatos.Controls.Add(lblPlaca);
-            gbDatos.Controls.Add(txtPlaca);
-            gbDatos.Controls.Add(lblTipo);
-            gbDatos.Controls.Add(cmbTipo);
-            gbDatos.Controls.Add(lblMarca);
-            gbDatos.Controls.Add(txtMarca);
-            gbDatos.Controls.Add(lblModelo);
-            gbDatos.Controls.Add(txtModelo);
-            gbDatos.Controls.Add(btnNuevo);
-            gbDatos.Controls.Add(btnGuardar);
-            gbDatos.Controls.Add(btnEliminar);
-            gbDatos.Location = new Point(12, 12);
-            gbDatos.Name = "gbDatos";
-            gbDatos.Size = new Size(280, 340);
-            gbDatos.TabIndex = 0;
-            gbDatos.TabStop = false;
-            gbDatos.Text = "Vehículo";
+            tlpPrincipal.Controls.Add(lblTituloPagina, 0, 0);
+            tlpPrincipal.Controls.Add(pnlFormulario, 0, 1);
+            tlpPrincipal.Controls.Add(pnlLista, 1, 1);
+            tlpPrincipal.Controls.Add(btnCerrar, 1, 2);
+            tlpPrincipal.Name = "tlpPrincipal";
+            tlpPrincipal.ColumnCount = 2;
+            tlpPrincipal.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 344F));
+            tlpPrincipal.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpPrincipal.RowCount = 3;
+            tlpPrincipal.RowStyles.Add(new RowStyle());
+            tlpPrincipal.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpPrincipal.RowStyles.Add(new RowStyle());
+            tlpPrincipal.Dock = DockStyle.Fill;
+            tlpPrincipal.Padding = new Padding(24, 18, 24, 20);
+            tlpPrincipal.Size = new Size(960, 620);
+            tlpPrincipal.TabIndex = 0;
+            // 
+            // lblTituloPagina
+            // 
+            lblTituloPagina.Name = "lblTituloPagina";
+            lblTituloPagina.AutoSize = true;
+            lblTituloPagina.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            lblTituloPagina.ForeColor = Color.FromArgb(31, 41, 55);
+            lblTituloPagina.Margin = new Padding(0, 0, 0, 20);
+            lblTituloPagina.TabIndex = 90;
+            lblTituloPagina.Text = "Vehículos";
+            tlpPrincipal.SetColumnSpan(lblTituloPagina, 2);
+            // 
+            // pnlFormulario
+            // 
+            pnlFormulario.Controls.Add(tlpCampos);
+            pnlFormulario.Name = "pnlFormulario";
+            pnlFormulario.BackColor = Color.White;
+            pnlFormulario.Dock = DockStyle.Fill;
+            pnlFormulario.Margin = new Padding(0, 0, 20, 0);
+            pnlFormulario.Padding = new Padding(24, 22, 24, 22);
+            pnlFormulario.Size = new Size(324, 460);
+            pnlFormulario.TabIndex = 0;
+            // 
+            // tlpCampos
+            // 
+            tlpCampos.Controls.Add(lblPlaca, 0, 0);
+            tlpCampos.Controls.Add(pnlPlaca, 0, 1);
+            tlpCampos.Controls.Add(lblTipo, 0, 2);
+            tlpCampos.Controls.Add(pnlTipo, 0, 3);
+            tlpCampos.Controls.Add(lblMarca, 0, 4);
+            tlpCampos.Controls.Add(pnlMarca, 0, 5);
+            tlpCampos.Controls.Add(lblModelo, 0, 6);
+            tlpCampos.Controls.Add(pnlModelo, 0, 7);
+            tlpCampos.Controls.Add(btnGuardar, 0, 8);
+            tlpCampos.Controls.Add(btnNuevo, 0, 9);
+            tlpCampos.Controls.Add(btnEliminar, 1, 9);
+            tlpCampos.Name = "tlpCampos";
+            tlpCampos.ColumnCount = 2;
+            tlpCampos.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlpCampos.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlpCampos.RowCount = 10;
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.RowStyles.Add(new RowStyle());
+            tlpCampos.AutoSize = true;
+            tlpCampos.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tlpCampos.Dock = DockStyle.Top;
+            tlpCampos.TabIndex = 0;
+            tlpCampos.Size = new Size(276, 410);
             // 
             // lblPlaca
             // 
-            lblPlaca.AutoSize = true;
-            lblPlaca.Location = new Point(15, 32);
             lblPlaca.Name = "lblPlaca";
-            lblPlaca.Size = new Size(44, 20);
-            lblPlaca.TabIndex = 0;
+            lblPlaca.AutoSize = true;
+            lblPlaca.ForeColor = Color.FromArgb(107, 114, 128);
+            lblPlaca.Margin = new Padding(0, 0, 0, 3);
+            lblPlaca.TabIndex = 92;
             lblPlaca.Text = "Placa";
+            tlpCampos.SetColumnSpan(lblPlaca, 2);
+            // 
+            // pnlPlaca
+            // 
+            pnlPlaca.Controls.Add(txtPlaca);
+            pnlPlaca.Name = "pnlPlaca";
+            pnlPlaca.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            pnlPlaca.BackColor = Color.White;
+            pnlPlaca.Margin = new Padding(0, 0, 0, 14);
+            pnlPlaca.Padding = new Padding(10, 8, 10, 6);
+            pnlPlaca.Size = new Size(300, 36);
+            pnlPlaca.TabIndex = 0;
+            pnlPlaca.Tag = "campo";
             // 
             // txtPlaca
             // 
-            txtPlaca.CharacterCasing = CharacterCasing.Upper;
-            txtPlaca.Location = new Point(15, 55);
-            txtPlaca.MaxLength = 10;
             txtPlaca.Name = "txtPlaca";
-            txtPlaca.Size = new Size(250, 27);
-            txtPlaca.TabIndex = 1;
+            txtPlaca.BackColor = Color.White;
+            txtPlaca.Dock = DockStyle.Fill;
+            txtPlaca.ForeColor = Color.FromArgb(31, 41, 55);
+            txtPlaca.TabIndex = 0;
+            txtPlaca.BorderStyle = BorderStyle.None;
+            txtPlaca.CharacterCasing = CharacterCasing.Upper;
+            txtPlaca.MaxLength = 10;
+            tlpCampos.SetColumnSpan(pnlPlaca, 2);
             // 
             // lblTipo
             // 
-            lblTipo.AutoSize = true;
-            lblTipo.Location = new Point(15, 92);
             lblTipo.Name = "lblTipo";
-            lblTipo.Size = new Size(39, 20);
-            lblTipo.TabIndex = 2;
+            lblTipo.AutoSize = true;
+            lblTipo.ForeColor = Color.FromArgb(107, 114, 128);
+            lblTipo.Margin = new Padding(0, 0, 0, 3);
+            lblTipo.TabIndex = 92;
             lblTipo.Text = "Tipo";
+            tlpCampos.SetColumnSpan(lblTipo, 2);
+            // 
+            // pnlTipo
+            // 
+            pnlTipo.Controls.Add(cmbTipo);
+            pnlTipo.Name = "pnlTipo";
+            pnlTipo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            pnlTipo.BackColor = Color.White;
+            pnlTipo.Margin = new Padding(0, 0, 0, 14);
+            pnlTipo.Padding = new Padding(6, 4, 4, 3);
+            pnlTipo.Size = new Size(300, 36);
+            pnlTipo.TabIndex = 1;
+            pnlTipo.Tag = "campo";
             // 
             // cmbTipo
             // 
-            cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTipo.FormattingEnabled = true;
-            cmbTipo.Location = new Point(15, 115);
             cmbTipo.Name = "cmbTipo";
-            cmbTipo.Size = new Size(250, 28);
-            cmbTipo.TabIndex = 3;
+            cmbTipo.BackColor = Color.White;
+            cmbTipo.Dock = DockStyle.Fill;
+            cmbTipo.ForeColor = Color.FromArgb(31, 41, 55);
+            cmbTipo.TabIndex = 0;
+            cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTipo.FlatStyle = FlatStyle.Flat;
+            cmbTipo.FormattingEnabled = true;
+            tlpCampos.SetColumnSpan(pnlTipo, 2);
             // 
             // lblMarca
             // 
-            lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(15, 152);
             lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(50, 20);
-            lblMarca.TabIndex = 4;
+            lblMarca.AutoSize = true;
+            lblMarca.ForeColor = Color.FromArgb(107, 114, 128);
+            lblMarca.Margin = new Padding(0, 0, 0, 3);
+            lblMarca.TabIndex = 92;
             lblMarca.Text = "Marca";
+            tlpCampos.SetColumnSpan(lblMarca, 2);
+            // 
+            // pnlMarca
+            // 
+            pnlMarca.Controls.Add(txtMarca);
+            pnlMarca.Name = "pnlMarca";
+            pnlMarca.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            pnlMarca.BackColor = Color.White;
+            pnlMarca.Margin = new Padding(0, 0, 0, 14);
+            pnlMarca.Padding = new Padding(10, 8, 10, 6);
+            pnlMarca.Size = new Size(300, 36);
+            pnlMarca.TabIndex = 2;
+            pnlMarca.Tag = "campo";
             // 
             // txtMarca
             // 
-            txtMarca.Location = new Point(15, 175);
             txtMarca.Name = "txtMarca";
-            txtMarca.Size = new Size(250, 27);
-            txtMarca.TabIndex = 5;
+            txtMarca.BackColor = Color.White;
+            txtMarca.Dock = DockStyle.Fill;
+            txtMarca.ForeColor = Color.FromArgb(31, 41, 55);
+            txtMarca.TabIndex = 0;
+            txtMarca.BorderStyle = BorderStyle.None;
+            tlpCampos.SetColumnSpan(pnlMarca, 2);
             // 
             // lblModelo
             // 
-            lblModelo.AutoSize = true;
-            lblModelo.Location = new Point(15, 212);
             lblModelo.Name = "lblModelo";
-            lblModelo.Size = new Size(61, 20);
-            lblModelo.TabIndex = 6;
+            lblModelo.AutoSize = true;
+            lblModelo.ForeColor = Color.FromArgb(107, 114, 128);
+            lblModelo.Margin = new Padding(0, 0, 0, 3);
+            lblModelo.TabIndex = 92;
             lblModelo.Text = "Modelo";
+            tlpCampos.SetColumnSpan(lblModelo, 2);
+            // 
+            // pnlModelo
+            // 
+            pnlModelo.Controls.Add(txtModelo);
+            pnlModelo.Name = "pnlModelo";
+            pnlModelo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            pnlModelo.BackColor = Color.White;
+            pnlModelo.Margin = new Padding(0, 0, 0, 22);
+            pnlModelo.Padding = new Padding(10, 8, 10, 6);
+            pnlModelo.Size = new Size(300, 36);
+            pnlModelo.TabIndex = 3;
+            pnlModelo.Tag = "campo";
             // 
             // txtModelo
             // 
-            txtModelo.Location = new Point(15, 235);
             txtModelo.Name = "txtModelo";
-            txtModelo.Size = new Size(250, 27);
-            txtModelo.TabIndex = 7;
-            // 
-            // btnNuevo
-            // 
-            btnNuevo.Location = new Point(15, 285);
-            btnNuevo.Name = "btnNuevo";
-            btnNuevo.Size = new Size(78, 34);
-            btnNuevo.TabIndex = 8;
-            btnNuevo.Text = "Nuevo";
-            btnNuevo.UseVisualStyleBackColor = true;
-            btnNuevo.Click += btnNuevo_Click;
+            txtModelo.BackColor = Color.White;
+            txtModelo.Dock = DockStyle.Fill;
+            txtModelo.ForeColor = Color.FromArgb(31, 41, 55);
+            txtModelo.TabIndex = 0;
+            txtModelo.BorderStyle = BorderStyle.None;
+            tlpCampos.SetColumnSpan(pnlModelo, 2);
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(101, 285);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(78, 34);
-            btnGuardar.TabIndex = 9;
+            btnGuardar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            btnGuardar.BackColor = Color.FromArgb(30, 64, 130);
+            btnGuardar.FlatAppearance.BorderColor = Color.FromArgb(30, 64, 130);
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnGuardar.ForeColor = Color.White;
+            btnGuardar.Margin = new Padding(0, 0, 0, 12);
+            btnGuardar.Size = new Size(276, 40);
+            btnGuardar.TabIndex = 4;
             btnGuardar.Text = "Guardar";
-            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.UseVisualStyleBackColor = false;
+            tlpCampos.SetColumnSpan(btnGuardar, 2);
             btnGuardar.Click += btnGuardar_Click;
+            // 
+            // btnNuevo
+            // 
+            btnNuevo.Name = "btnNuevo";
+            btnNuevo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            btnNuevo.BackColor = Color.White;
+            btnNuevo.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
+            btnNuevo.FlatStyle = FlatStyle.Flat;
+            btnNuevo.ForeColor = Color.FromArgb(31, 41, 55);
+            btnNuevo.Margin = new Padding(0, 0, 6, 0);
+            btnNuevo.Size = new Size(132, 40);
+            btnNuevo.TabIndex = 5;
+            btnNuevo.Text = "Nuevo";
+            btnNuevo.UseVisualStyleBackColor = false;
+            btnNuevo.Click += btnNuevo_Click;
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(187, 285);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(78, 34);
-            btnEliminar.TabIndex = 10;
+            btnEliminar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            btnEliminar.BackColor = Color.White;
+            btnEliminar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.ForeColor = Color.FromArgb(200, 50, 50);
+            btnEliminar.Margin = new Padding(6, 0, 0, 0);
+            btnEliminar.Size = new Size(132, 40);
+            btnEliminar.TabIndex = 6;
             btnEliminar.Text = "Eliminar";
-            btnEliminar.UseVisualStyleBackColor = true;
+            btnEliminar.UseVisualStyleBackColor = false;
             btnEliminar.Click += btnEliminar_Click;
+            // 
+            // pnlLista
+            // 
+            pnlLista.Controls.Add(dgvVehiculos);
+            pnlLista.Name = "pnlLista";
+            pnlLista.BackColor = Color.White;
+            pnlLista.Dock = DockStyle.Fill;
+            pnlLista.Margin = new Padding(0);
+            pnlLista.Padding = new Padding(20, 14, 20, 20);
+            pnlLista.Size = new Size(568, 460);
+            pnlLista.TabIndex = 1;
             // 
             // dgvVehiculos
             // 
             dgvVehiculos.AllowUserToAddRows = false;
             dgvVehiculos.AllowUserToDeleteRows = false;
-            dgvVehiculos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvVehiculos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvVehiculos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVehiculos.Columns.AddRange(new DataGridViewColumn[] { colPlaca, colTipo, colMarca, colModelo });
-            dgvVehiculos.Location = new Point(305, 18);
             dgvVehiculos.MultiSelect = false;
             dgvVehiculos.Name = "dgvVehiculos";
             dgvVehiculos.ReadOnly = true;
             dgvVehiculos.RowHeadersVisible = false;
             dgvVehiculos.RowHeadersWidth = 51;
             dgvVehiculos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvVehiculos.Size = new Size(495, 334);
-            dgvVehiculos.TabIndex = 1;
             dgvVehiculos.CellClick += dgvVehiculos_CellClick;
+            dgvVehiculos.Dock = DockStyle.Fill;
+            dgvVehiculos.Margin = new Padding(0);
+            dgvVehiculos.TabIndex = 0;
             // 
             // colPlaca
             // 
@@ -231,43 +391,82 @@ namespace ParkFlow.Presentacion
             btnCerrar.UseVisualStyleBackColor = true;
             btnCerrar.Click += btnCerrar_Click;
             // 
+            // btnCerrar
+            // 
+            btnCerrar.Name = "btnCerrar";
+            btnCerrar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            btnCerrar.BackColor = Color.White;
+            btnCerrar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
+            btnCerrar.FlatStyle = FlatStyle.Flat;
+            btnCerrar.ForeColor = Color.FromArgb(31, 41, 55);
+            btnCerrar.Margin = new Padding(0, 16, 0, 0);
+            btnCerrar.Size = new Size(130, 40);
+            btnCerrar.TabIndex = 2;
+            btnCerrar.Text = "Cerrar";
+            btnCerrar.UseVisualStyleBackColor = false;
+            btnCerrar.DialogResult = DialogResult.Cancel;
+            btnCerrar.Click += btnCerrar_Click;
+            btnCerrar.Anchor = AnchorStyles.Right;
+            // 
             // FrVehiculos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(240, 242, 245);
+            Controls.Add(tlpPrincipal);
             CancelButton = btnCerrar;
-            ClientSize = new Size(812, 410);
-            Controls.Add(gbDatos);
-            Controls.Add(dgvVehiculos);
-            Controls.Add(btnCerrar);
+            ClientSize = new Size(960, 620);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            Name = "FrVehiculos";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Vehículos";
             Load += FrVehiculos_Load;
-            gbDatos.ResumeLayout(false);
-            gbDatos.PerformLayout();
+            Name = "FrVehiculos";
+            tlpPrincipal.ResumeLayout(false);
+            tlpPrincipal.PerformLayout();
+            pnlFormulario.ResumeLayout(false);
+            pnlFormulario.PerformLayout();
+            tlpCampos.ResumeLayout(false);
+            tlpCampos.PerformLayout();
+            pnlPlaca.ResumeLayout(false);
+            pnlPlaca.PerformLayout();
+            pnlTipo.ResumeLayout(false);
+            pnlTipo.PerformLayout();
+            pnlMarca.ResumeLayout(false);
+            pnlMarca.PerformLayout();
+            pnlModelo.ResumeLayout(false);
+            pnlModelo.PerformLayout();
+            pnlLista.ResumeLayout(false);
+            pnlLista.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvVehiculos).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private GroupBox gbDatos;
+        private TableLayoutPanel tlpPrincipal;
+        private Label lblTituloPagina;
+        private Panel pnlFormulario;
+        private TableLayoutPanel tlpCampos;
         private Label lblPlaca;
+        private Panel pnlPlaca;
         private TextBox txtPlaca;
         private Label lblTipo;
+        private Panel pnlTipo;
         private ComboBox cmbTipo;
         private Label lblMarca;
+        private Panel pnlMarca;
         private TextBox txtMarca;
         private Label lblModelo;
+        private Panel pnlModelo;
         private TextBox txtModelo;
-        private Button btnNuevo;
         private Button btnGuardar;
+        private Button btnNuevo;
         private Button btnEliminar;
+        private Panel pnlLista;
         private DataGridView dgvVehiculos;
         private DataGridViewTextBoxColumn colPlaca;
         private DataGridViewTextBoxColumn colTipo;

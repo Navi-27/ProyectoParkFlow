@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using MySqlConnector;
 using ParkFlow.Infraestructure;
 using ParkFlow.Logica;
@@ -13,6 +13,7 @@ namespace ParkFlow.Presentacion
         public FrVisitas()
         {
             InitializeComponent();
+            Estilo.Aplicar(this);
         }
 
         private RepositoryPersonas? _personas;

@@ -1,4 +1,4 @@
-using MySqlConnector;
+﻿using MySqlConnector;
 using ParkFlow.Infraestructure;
 using ParkFlow.models;
 using ParkFlow.Persistence;
@@ -15,6 +15,7 @@ namespace ParkFlow.Presentacion
         public FrVehiculos(Persona persona)
         {
             InitializeComponent();
+            Estilo.Aplicar(this);
             _persona = persona;
         }
 
