@@ -20,6 +20,27 @@ namespace ParkFlow.DynamicStructure
             }
         }
 
+        public void Sort(Comparison<T> comparasion)
+        {
+            if (IsEmpty) return;
+
+            for (int i = 0; i < Count - 1; i++)
+            {
+                Node<T>? temp = Head;
+                while (temp!.Next != null)
+                {
+                    if (comparasion(temp.Data,temp.Next.Data) > 0)
+                    {
+                        T tempCambio = temp.Data;
+                        temp.Data = temp.Next.Data;
+                        temp.Next.Data = tempCambio;
+                    }
+                    temp = temp.Next;
+                }
+
+            }
+        }
+
         public bool IsEmpty
         {
             get

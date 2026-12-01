@@ -29,9 +29,12 @@
         private void InitializeComponent()
         {
             pnlIzquierda = new Panel();
+            pnlProgress = new Panel();
             lstReportes = new ListBox();
             lblReportes = new Label();
             pnlDerecha = new Panel();
+            lblTextGenerar = new Label();
+            progressBar1 = new ProgressBar();
             dgvReporte = new DataGridView();
             flpTarjetas = new FlowLayoutPanel();
             pnlTarjeta1 = new Panel();
@@ -49,6 +52,7 @@
             pnlFiltros = new Panel();
             btnGenerar = new Button();
             pnlIzquierda.SuspendLayout();
+            pnlProgress.SuspendLayout();
             pnlDerecha.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReporte).BeginInit();
             flpTarjetas.SuspendLayout();
@@ -69,6 +73,18 @@
             pnlIzquierda.Padding = new Padding(8);
             pnlIzquierda.Size = new Size(222, 553);
             pnlIzquierda.TabIndex = 0;
+            // 
+            // pnlProgress
+            // 
+            pnlProgress.BackColor = Color.WhiteSmoke;
+            pnlProgress.Controls.Add(progressBar1);
+            pnlProgress.Controls.Add(lblTextGenerar);
+            pnlProgress.Dock = DockStyle.Fill;
+            pnlProgress.Location = new Point(0, 0);
+            pnlProgress.Name = "pnlProgress";
+            pnlProgress.Size = new Size(1132, 553);
+            pnlProgress.TabIndex = 3;
+            pnlProgress.Visible = false;
             // 
             // lstReportes
             // 
@@ -105,6 +121,27 @@
             pnlDerecha.Padding = new Padding(0, 0, 10, 10);
             pnlDerecha.Size = new Size(910, 553);
             pnlDerecha.TabIndex = 1;
+            // 
+            // lblTextGenerar
+            // 
+            lblTextGenerar.Anchor = AnchorStyles.None;
+            lblTextGenerar.BackColor = Color.Transparent;
+            lblTextGenerar.Font = new Font("Segoe UI", 11F);
+            lblTextGenerar.Location = new Point(416, 280);
+            lblTextGenerar.Name = "lblTextGenerar";
+            lblTextGenerar.Size = new Size(300, 28);
+            lblTextGenerar.TextAlign = ContentAlignment.MiddleCenter;
+            lblTextGenerar.TabIndex = 4;
+            lblTextGenerar.Text = "Generando Reporte.....";
+            // 
+            // progressBar1
+            // 
+            progressBar1.Anchor = AnchorStyles.None;
+            progressBar1.Location = new Point(436, 244);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(260, 24);
+            progressBar1.Style = ProgressBarStyle.Marquee;
+            progressBar1.TabIndex = 3;
             // 
             // dgvReporte
             // 
@@ -291,12 +328,15 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1132, 553);
+            Controls.Add(pnlProgress);
             Controls.Add(pnlDerecha);
             Controls.Add(pnlIzquierda);
             Name = "FrReportes";
             Text = "Reportes";
             Load += FrReportes_Load;
             pnlIzquierda.ResumeLayout(false);
+            pnlProgress.ResumeLayout(false);
+            pnlProgress.PerformLayout();
             pnlDerecha.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvReporte).EndInit();
             flpTarjetas.ResumeLayout(false);
@@ -334,5 +374,8 @@
         private Label lblTitulo4;
         private Panel pnlFiltros;
         private Button btnGenerar;
+        private Panel pnlProgress;
+        private ProgressBar progressBar1;
+        private Label lblTextGenerar;
     }
 }

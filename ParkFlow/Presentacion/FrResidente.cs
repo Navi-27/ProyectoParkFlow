@@ -1,5 +1,8 @@
 ﻿using MySqlConnector;
+using ParkFlow.DynamicStructure;
 using ParkFlow.Infraestructure;
+using ParkFlow.Logica;
+using ParkFlow.Logica;
 using ParkFlow.models;
 using ParkFlow.Persistence;
 using ParkFlow.Tools;
@@ -45,15 +48,22 @@ namespace ParkFlow.Presentacion
 
             string texto = txtBuscar.Text.Trim();
 
-            dgvResidentes.AutoGenerateColumns = false;
-            dgvResidentes.DataSource = null;
-            dgvResidentes.DataSource = _personas.GetAll()
+            Lista<Residente> residentes = new Lista<Residente>(_personas.GetAll()
                 .OfType<Residente>()
                 .Where(r => r.Id.Contains(texto)
                          || r.Nombre.Contains(texto, StringComparison.OrdinalIgnoreCase)
                          || r.Apellido.Contains(texto, StringComparison.OrdinalIgnoreCase))
-                .OrderBy(r => r.Apellido)
-                .ToList();
+                .ToList());
+
+
+            if(cmbOrdenar.SelectedItem != null)
+            {
+                Ordenamiento.Ordenar(residentes, cmbOrdenar.Text);
+            }
+
+            dgvResidentes.AutoGenerateColumns = false;
+            dgvResidentes.DataSource = null;
+            dgvResidentes.DataSource = residentes.ToList();
             dgvResidentes.ClearSelection();
         }
 
@@ -188,7 +198,7 @@ namespace ParkFlow.Presentacion
             try
             {
                 Residente? nuevo = _personas.GetById(_documentoSeleccionado) as Residente;
-                if(nuevo ==  null) return;
+                if (nuevo == null) return;
                 nuevo.TipoDocumento = cmbTipoDocumento.SelectedItem!.ToString()!.Split('-')[0].Trim();
                 nuevo.Nombre = txtNombre.Text.Trim();
                 nuevo.Apellido = txtApellido.Text.Trim();
@@ -255,6 +265,9 @@ namespace ParkFlow.Presentacion
             Limpiar();
         }
 
-        
+        private void cmbOrdenar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarResidentes();
+        }
     }
 }

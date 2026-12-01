@@ -20,6 +20,7 @@ namespace ParkFlow.Presentacion
         public FrReportes()
         {
             InitializeComponent();
+        
         }
         private RepositoryVehiculos? _vehiculos;
         private RepositoryPersonas? _personas;
@@ -55,26 +56,34 @@ namespace ParkFlow.Presentacion
             if (_vehiculos == null || _personas == null || _estancias == null || _parqueaderos == null) return;
 
             var datos = await Task.Run(() =>
-                   _vehiculos.GetAll()
-                   .Select(v => new
+            {
+                Thread.Sleep(3000);
+                return _vehiculos.GetAll()
+                   .Select(v =>
                    {
-                       Placa = v.Id,
-                       Tipo = v.Tipo(),
-                       Marca = v.Marca,
-                       Modelo = v.Modelo,
-                       DocDueño = v.PersonaDocumento,
-                       Dueño = _personas.GetById(v.PersonaDocumento)?.Nombre + " " + _personas.GetById(v.PersonaDocumento)?.Apellido,
-                       TipoDueño = _personas.GetById(v.PersonaDocumento) is Residente ? "RESIDENTE" : "VISITANTE",
-                       Estado = _estancias.GetAll().Any(e => e.VehiculoPlaca == v.Id && e.Activa) ? "DENTRO" : "FUERA",
-                       Plaza = _parqueaderos.GetAll().FirstOrDefault(p => p.VehiculoPlaca == v.Id)?.Codigo ?? "SIN PLAZA",
+                       return new
+                       {
+                           Placa = v.Id,
+                           Tipo = v.Tipo(),
+                           Marca = v.Marca,
+                           Modelo = v.Modelo,
+                           DocDueño = v.PersonaDocumento,
+                           Dueño = _personas.GetById(v.PersonaDocumento)?.Nombre + " " + _personas.GetById(v.PersonaDocumento)?.Apellido,
+                           TipoDueño = _personas.GetById(v.PersonaDocumento) is Residente ? "RESIDENTE" : "VISITANTE",
+                           Estado = _estancias.GetAll().Any(e => e.VehiculoPlaca == v.Id && e.Activa) ? "DENTRO" : "FUERA",
+                           Plaza = _parqueaderos.GetAll().FirstOrDefault(p => p.VehiculoPlaca == v.Id)?.Codigo ?? "SIN PLAZA",
 
+                       };
                    })
-                   .ToList());
+                   .ToList();
+            }
+                   );
 
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
-            dgvReporte.Columns["TipoDueño"]?.HeaderText = "Tipo de Dueño";
+            dgvReporte
+                .Columns["TipoDueño"]?.HeaderText = "Tipo de Dueño";
             dgvReporte.Columns["DocDueño"]?.HeaderText = "Doc. Dueño";
             lblTitulo1.Text = "Total de Vehículos";
             lblTitulo2.Text = "Total de Carros";
@@ -91,18 +100,22 @@ namespace ParkFlow.Presentacion
             if (_parqueaderos == null || _zonas == null) return;
 
             var datos = await Task.Run(() =>
-                   _parqueaderos.GetAll()
-                   .Select(p => new
-                   {
-                       Plaza = p.Codigo,
-                       Zona = _zonas.GetById(p.IdZona)?.Nombre,
-                       Tipo = p.Tipo,
-                       Estado = p.Libre ? "LIBRE" : "OCUPADA",
-                       Vehiculo = p.VehiculoPlaca == "" ? "VACÍA" : p.VehiculoPlaca,
-                       PlazaFija = p.PersonaDocumento == "" ? "VACÍA" : p.PersonaDocumento,
-                   })
-                   .ToList());
+            {
+                Thread.Sleep(3000);
+                return _parqueaderos.GetAll()
+                     .Select(p => new
+                     {
+                         Plaza = p.Codigo,
+                         Zona = _zonas.GetById(p.IdZona)?.Nombre,
+                         Tipo = p.Tipo,
+                         Estado = p.Libre ? "LIBRE" : "OCUPADA",
+                         Vehiculo = p.VehiculoPlaca == "" ? "VACÍA" : p.VehiculoPlaca,
+                         PlazaFija = p.PersonaDocumento == "" ? "VACÍA" : p.PersonaDocumento,
+                     })
+                      .ToList();
 
+
+            });
 
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
@@ -117,14 +130,16 @@ namespace ParkFlow.Presentacion
             lblValor3.Text = _parqueaderos.GetAll().Count(p => p.Libre).ToString();
             lblValor4.Text = _parqueaderos.GetAll().Count(p => p.Libre && p.Tipo == "VISITANTE").ToString();
         }
-
+        
         private async Task ReporteResidentes()
         {
             if (_personas == null || _vehiculos == null || _parqueaderos == null || _casas == null) return;
 
             var datos = await Task.Run(() =>
-                  _personas.GetAll()
-                  .Where(r => r is Residente)
+            {
+                Thread.Sleep(3000);
+                return _personas.GetAll()
+                 .Where(r => r is Residente)
                   .Select(r => new
                   {
                       Documento = r.Id,
@@ -140,7 +155,9 @@ namespace ParkFlow.Presentacion
                       PlazaFija = _parqueaderos.GetAll().FirstOrDefault(p => p.PersonaDocumento == r.Id)?.Codigo ?? "SIN PLAZA",
                       MovilidadReducida = (r.MovilidadReducida) ? "SI" : "NO"
                   })
-                  .ToList());
+                  .ToList();
+
+            });
 
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
@@ -165,8 +182,10 @@ namespace ParkFlow.Presentacion
             if (_registros == null || _casas == null || _personas == null || _vehiculos == null) return;
 
             var datos = await Task.Run(() =>
-                   _registros.GetAll()
-                   .GroupBy(g => g.IdVivienda)
+            {
+                Thread.Sleep(3000);
+                return _registros.GetAll()
+                .GroupBy(g => g.IdVivienda)
                    .Select(g => new
                    {
                        Vivienda = _casas.GetAll()
@@ -184,7 +203,8 @@ namespace ParkFlow.Presentacion
                        UltimaVisita = g.Max(r => r.FechaIngreso)
 
                    })
-                   .ToList());
+                   .ToList();
+            });               
 
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
@@ -210,8 +230,11 @@ namespace ParkFlow.Presentacion
             if (_estancias == null || _vehiculos == null || _personas == null) return;
 
             var datos = await Task.Run(() =>
-                  _estancias.GetAll()
-                  .GroupBy(g => g.VehiculoPlaca)
+            {
+                Thread.Sleep(3000);
+                return _estancias.GetAll()
+
+                .GroupBy(g => g.VehiculoPlaca)
                   .Select(g => new
                   {
                       Placa = g.First().VehiculoPlaca,
@@ -225,7 +248,9 @@ namespace ParkFlow.Presentacion
                       UltimaEntrada = g.Max(e => e.FechaLlegada)
 
                   })
-                .ToList());
+                .ToList();
+            });
+                 
 
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
@@ -265,6 +290,16 @@ namespace ParkFlow.Presentacion
         private async void btnGenerar_Click(object sender, EventArgs e)
         {
             btnGenerar.Enabled = false;
+            Bitmap foto = new Bitmap(pnlDerecha.Width, pnlDerecha.Height);
+            pnlDerecha.DrawToBitmap(foto, new Rectangle(0, 0, foto.Width, foto.Height));
+            using (Graphics g = Graphics.FromImage(foto))
+            using (SolidBrush capa = new SolidBrush(Color.FromArgb(170, Color.White)))
+            {
+                g.FillRectangle(capa, 0, 0, foto.Width, foto.Height);
+            }
+            pnlProgress.BackgroundImage = foto;
+            pnlProgress.BringToFront();
+            pnlProgress.Visible = true;
 
             try
             {
@@ -293,6 +328,9 @@ namespace ParkFlow.Presentacion
             finally
             {
                 btnGenerar.Enabled = true;
+                pnlProgress.Visible = false;
+                pnlProgress.BackgroundImage?.Dispose();
+                pnlProgress.BackgroundImage = null;
             }
 
         }
