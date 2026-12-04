@@ -53,6 +53,11 @@ namespace ParkFlow.Infraestructure
             return _repository.GetById(id);
         }
 
+        public void Recargar()
+        {
+            _repository.Recargar();
+        }
+
         public void Commit()
         {
             _repository.Commit();

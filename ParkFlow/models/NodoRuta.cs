@@ -3,15 +3,14 @@ using ParkFlow.Logica;
 
 namespace ParkFlow.models
 {
-    // Un punto del recorrido: entrada, salida, cruce de pasillos o una plaza
     internal class NodoRuta : IEntity<int>
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
-        public string Tipo { get; set; }      // ENTRADA, SALIDA, CRUCE, RAMPA o PLAZA
+        public string Tipo { get; set; }
         public double CoordX { get; set; }
         public double CoordY { get; set; }
-        public int? IdParqueo { get; set; }   // solo si el nodo es una plaza
+        public int? IdParqueo { get; set; }
 
         private NodoRuta()
         {

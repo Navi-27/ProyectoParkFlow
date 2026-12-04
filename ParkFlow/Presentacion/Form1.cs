@@ -1,4 +1,7 @@
-﻿using ParkFlow.Presentacion;
+﻿using MySqlConnector;
+using ParkFlow.Infraestructure;
+using ParkFlow.Persistence;
+using ParkFlow.Presentacion;
 using ParkFlow.Tools;
 namespace ParkFlow
 {
@@ -11,6 +14,7 @@ namespace ParkFlow
             InitializeComponent();
             AplicarEstilo();
             MostrarUsuario();
+            Shown += (s, e) => RevisarConfiguracion();
 
         }
 
@@ -53,6 +57,32 @@ namespace ParkFlow
             reportesToolStripMenuItem.Visible = false;
 
 
+        }
+
+        private void RevisarConfiguracion()
+        {
+            try
+            {
+                RepositoryParqueaderos plazas = RepositoryParqueaderos.GetInstance(new ParqueaderoSqlStore());
+                if (plazas.GetActivas().Any()) return;
+            }
+            catch (MySqlException ex)
+            {
+                Mensajes.Error("No se pudieron revisar las plazas del parqueadero:", ex, "ParkFlow");
+                return;
+            }
+
+            if (!Sesion.EsAdmin)
+            {
+                Mensajes.Aviso("El parqueadero todavía no está configurado. Pida al administrador que lo configure.", "ParkFlow");
+                return;
+            }
+
+            using FrConfiguracion configuracion = new FrConfiguracion(false);
+            if (configuracion.ShowDialog(this) != DialogResult.OK)
+            {
+                Mensajes.Aviso("El parqueadero quedó sin configurar. Puede hacerlo después desde el Mapa de plazas.", "ParkFlow");
+            }
         }
 
         private void listaResidentesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -104,6 +134,7 @@ namespace ParkFlow
 
             MostrarUsuario();
             Show();
+            RevisarConfiguracion();
         }
 
        

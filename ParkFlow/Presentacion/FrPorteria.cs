@@ -107,7 +107,7 @@ namespace ParkFlow.Presentacion
         {
             if (_parqueaderos == null) return;
 
-            int total = _parqueaderos.GetAll().Count();
+            int total = _parqueaderos.GetActivas().Count();
             int libres = _parqueaderos.GetLibres().Count();
             int ocupadas = total - libres;
             double porcentaje = total == 0 ? 0 : ocupadas * 100.0 / total;

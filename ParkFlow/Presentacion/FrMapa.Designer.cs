@@ -30,8 +30,8 @@
         {
             lblResumen = new Label();
             btnActualizar = new Button();
+            btnConfigurar = new Button();
             pbMapa = new PictureBox();
-            lblDetalle = new Label();
             ((System.ComponentModel.ISupportInitialize)pbMapa).BeginInit();
             SuspendLayout();
             // 
@@ -39,21 +39,39 @@
             // 
             lblResumen.AutoSize = true;
             lblResumen.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblResumen.Location = new Point(12, 15);
+            lblResumen.Location = new Point(10, 11);
             lblResumen.Name = "lblResumen";
-            lblResumen.Size = new Size(0, 28);
+            lblResumen.Size = new Size(0, 21);
             lblResumen.TabIndex = 0;
             // 
             // btnActualizar
             // 
             btnActualizar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnActualizar.Location = new Point(990, 12);
+            btnActualizar.Location = new Point(866, 9);
+            btnActualizar.Margin = new Padding(3, 2, 3, 2);
             btnActualizar.Name = "btnActualizar";
-            btnActualizar.Size = new Size(148, 34);
+            btnActualizar.Size = new Size(130, 26);
             btnActualizar.TabIndex = 1;
             btnActualizar.Text = "Actualizar";
             btnActualizar.UseVisualStyleBackColor = true;
             btnActualizar.Click += btnActualizar_Click;
+            // 
+            // btnConfigurar
+            // 
+            btnConfigurar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnConfigurar.BackColor = Color.FromArgb(30, 64, 130);
+            btnConfigurar.FlatAppearance.BorderColor = Color.FromArgb(30, 64, 130);
+            btnConfigurar.FlatStyle = FlatStyle.Flat;
+            btnConfigurar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnConfigurar.ForeColor = Color.White;
+            btnConfigurar.Location = new Point(730, 9);
+            btnConfigurar.Margin = new Padding(3, 2, 3, 2);
+            btnConfigurar.Name = "btnConfigurar";
+            btnConfigurar.Size = new Size(130, 26);
+            btnConfigurar.TabIndex = 4;
+            btnConfigurar.Text = "Configurar";
+            btnConfigurar.UseVisualStyleBackColor = false;
+            btnConfigurar.Click += btnConfigurar_Click;
             // 
             // pbMapa
             // 
@@ -61,36 +79,27 @@
             pbMapa.BackColor = Color.White;
             pbMapa.BorderStyle = BorderStyle.FixedSingle;
             pbMapa.Cursor = Cursors.Hand;
-            pbMapa.Location = new Point(12, 56);
+            pbMapa.Location = new Point(10, 42);
+            pbMapa.Margin = new Padding(3, 2, 3, 2);
             pbMapa.Name = "pbMapa";
-            pbMapa.Size = new Size(1126, 494);
+            pbMapa.Size = new Size(986, 371);
             pbMapa.TabIndex = 2;
             pbMapa.TabStop = false;
             pbMapa.Paint += pbMapa_Paint;
             pbMapa.MouseClick += pbMapa_MouseClick;
             pbMapa.Resize += pbMapa_Resize;
             // 
-            // lblDetalle
-            // 
-            lblDetalle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lblDetalle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblDetalle.Location = new Point(12, 556);
-            lblDetalle.Name = "lblDetalle";
-            lblDetalle.Size = new Size(1126, 34);
-            lblDetalle.TabIndex = 3;
-            lblDetalle.Text = "Haga clic en una plaza para ver su detalle.";
-            lblDetalle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
             // FrMapa
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1150, 600);
+            ClientSize = new Size(1006, 456);
             Controls.Add(lblResumen);
             Controls.Add(btnActualizar);
+            Controls.Add(btnConfigurar);
             Controls.Add(pbMapa);
-            Controls.Add(lblDetalle);
-            MinimumSize = new Size(1018, 647);
+            Margin = new Padding(3, 2, 3, 2);
+            MinimumSize = new Size(893, 495);
             Name = "FrMapa";
             Text = "Mapa de plazas";
             Activated += FrMapa_Activated;
@@ -104,7 +113,7 @@
 
         private Label lblResumen;
         private Button btnActualizar;
+        private Button btnConfigurar;
         private PictureBox pbMapa;
-        private Label lblDetalle;
     }
 }

@@ -58,9 +58,19 @@ namespace ParkFlow.Infraestructure
             return _repository.GetById(id);
         }
 
+        public IEnumerable<Parqueadero> GetActivas()
+        {
+            return _repository.GetAll().Where(p => p.Activa).ToList();
+        }
+
         public IEnumerable<Parqueadero> GetLibres()
         {
-            return _repository.GetAll().Where(p => p.Libre).ToList();
+            return _repository.GetAll().Where(p => p.Activa && p.Libre).ToList();
+        }
+
+        public void Recargar()
+        {
+            _repository.Recargar();
         }
         
         public void Commit()

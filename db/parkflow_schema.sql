@@ -88,6 +88,7 @@ CREATE TABLE `parqueo` (
   `coord_x` DOUBLE NOT NULL DEFAULT 0,
   `coord_y` DOUBLE NOT NULL DEFAULT 0,
   `tipo` ENUM('RESIDENTE', 'VISITANTE', 'MOVILIDAD_REDUCIDA') NOT NULL DEFAULT 'VISITANTE',
+  `activa` TINYINT(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id_parqueo`),
   UNIQUE INDEX `codigo_UNIQUE` (`codigo`),
   UNIQUE INDEX `vehiculo_placa_UNIQUE` (`vehiculo_placa`),
@@ -205,6 +206,23 @@ CREATE TABLE `zona_vertice` (
     FOREIGN KEY (`id_zona`)
     REFERENCES `zona` (`id_zona`)
     ON DELETE CASCADE ON UPDATE NO ACTION
+) ENGINE = InnoDB;
+
+-- configuracion_parqueadero (medidas del terreno; la vigente es la que se usa)
+CREATE TABLE `configuracion_parqueadero` (
+  `id_configuracion` INT NOT NULL AUTO_INCREMENT,
+  `ancho_terreno` DOUBLE NOT NULL,
+  `largo_terreno` DOUBLE NOT NULL,
+  `ancho_plaza` DOUBLE NOT NULL DEFAULT 2.5,
+  `largo_plaza` DOUBLE NOT NULL DEFAULT 5,
+  `ancho_pasillo` DOUBLE NOT NULL DEFAULT 6,
+  `porcentaje_visitantes` DOUBLE NOT NULL DEFAULT 20,
+  `plazas_por_movilidad` INT NOT NULL DEFAULT 25,
+  `orientacion` ENUM('HORIZONTAL', 'VERTICAL') NOT NULL DEFAULT 'HORIZONTAL',
+  `total_plazas` INT NOT NULL DEFAULT 0,
+  `fecha` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `vigente` TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id_configuracion`)
 ) ENGINE = InnoDB;
 
 SET SQL_MODE=@OLD_SQL_MODE;

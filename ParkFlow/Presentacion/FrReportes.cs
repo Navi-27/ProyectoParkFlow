@@ -102,7 +102,7 @@ namespace ParkFlow.Presentacion
             var datos = await Task.Run(() =>
             {
                 Thread.Sleep(3000);
-                return _parqueaderos.GetAll()
+                return _parqueaderos.GetActivas()
                      .Select(p => new
                      {
                          Plaza = p.Codigo,
@@ -126,9 +126,9 @@ namespace ParkFlow.Presentacion
             lblTitulo3.Text = "Libres";
             lblTitulo4.Text = "Libres Visitantes";
             lblValor1.Text = dgvReporte.Rows.Count.ToString();
-            lblValor2.Text = _parqueaderos.GetAll().Count(p => !p.Libre).ToString();
-            lblValor3.Text = _parqueaderos.GetAll().Count(p => p.Libre).ToString();
-            lblValor4.Text = _parqueaderos.GetAll().Count(p => p.Libre && p.Tipo == "VISITANTE").ToString();
+            lblValor2.Text = _parqueaderos.GetActivas().Count(p => !p.Libre).ToString();
+            lblValor3.Text = _parqueaderos.GetActivas().Count(p => p.Libre).ToString();
+            lblValor4.Text = _parqueaderos.GetActivas().Count(p => p.Libre && p.Tipo == "VISITANTE").ToString();
         }
         
         private async Task ReporteResidentes()

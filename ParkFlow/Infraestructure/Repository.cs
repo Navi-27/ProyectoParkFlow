@@ -63,6 +63,12 @@ namespace ParkFlow.Infraestructure
             return _cache.FirstOrDefault(c => Equals(c.Id, id));
         }
 
+        public void Recargar()
+        {
+            _cache = new Lista<T>(_store.LoadAll());
+            _removed.Clear();
+        }
+
         public void Commit()
         {
             try

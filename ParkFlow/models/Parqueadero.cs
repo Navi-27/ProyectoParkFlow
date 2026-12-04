@@ -17,6 +17,7 @@ namespace ParkFlow.models
         public string Tipo { get; set; }
         public string PersonaDocumento { get; set; }
         public string VehiculoPlaca { get; set; }
+        public bool Activa { get; set; }
       
         private Parqueadero()
         {
@@ -28,7 +29,8 @@ namespace ParkFlow.models
             CoordY = 0;
             Tipo = "VISITANTE";
             PersonaDocumento = string.Empty;
-            VehiculoPlaca = string.Empty; ;
+            VehiculoPlaca = string.Empty;
+            Activa = true;
 
         }
 

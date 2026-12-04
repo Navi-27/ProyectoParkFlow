@@ -85,7 +85,7 @@ namespace ParkFlow.Logica
         {
             if (dueno == null) return null;
 
-            List<Parqueadero> libres = plazas.Where(p => p.Libre).ToList();
+            List<Parqueadero> libres = plazas.Where(p => p.Activa && p.Libre).ToList();
 
             Parqueadero? plaza = MasCercana(libres.Where(p => p.PersonaDocumento == dueno.Id));
 
@@ -148,7 +148,18 @@ namespace ParkFlow.Logica
 
         public string RutaTexto
         {
-            get { return TieneRuta ? string.Join(" → ", Ruta.Select(n => n.Nombre)) : "Sin ruta en el grafo"; }
+            get { return TieneRuta ? string.Join(" → ", TramosDeRuta()) : "Sin ruta en el grafo"; }
+        }
+
+        private IEnumerable<string> TramosDeRuta()
+        {
+            string? anterior = null;
+            foreach (NodoRuta nodo in Ruta)
+            {
+                string nombre = nodo.Nombre.Split('#')[0].Trim();
+                if (nombre != anterior) yield return nombre;
+                anterior = nombre;
+            }
         }
 
         public string PlazaTexto

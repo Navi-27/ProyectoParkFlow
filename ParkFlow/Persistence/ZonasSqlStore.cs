@@ -39,7 +39,6 @@ namespace ParkFlow.Persistence
             }
         }
 
-        // Además de las zonas, lee sus vértices (segunda consulta a zona_vertice)
         public override IEnumerable<Zona> LoadAll()
         {
             Lista<Zona> zonas = new Lista<Zona>(base.LoadAll());
@@ -50,7 +49,6 @@ namespace ParkFlow.Persistence
             }
             catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.NoSuchTable)
             {
-                // Todavía no se corrió db/migracion_zona_vertice.sql: las zonas usan ancho × largo
             }
 
             return zonas;

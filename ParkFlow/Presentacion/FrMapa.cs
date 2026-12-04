@@ -1,5 +1,6 @@
 ﻿using MySqlConnector;
 using ParkFlow.Infraestructure;
+using ParkFlow.Logica;
 using ParkFlow.Persistence;
 using ParkFlow.Tools;
 using ParkFlow.models;
@@ -9,21 +10,26 @@ namespace ParkFlow.Presentacion
 {
     internal partial class FrMapa : Form
     {
-        // Medidas reales de una plaza de carro, en metros
-        private const double AnchoPlaza = 2.5;
-        private const double LargoPlaza = 5.0;
+        private double AnchoPlaza = 2.5;
+        private double LargoPlaza = 5.0;
 
         private RepositoryParqueaderos? _parqueaderos;
         private RepositoryZonas? _zonas;
         private RepositoryPersonas? _personas;
+        private RepositoryEstancias? _estancias;
+        private RepositoryConfiguracion? _configuraciones;
+        private Distribucion? _terreno;
 
         private readonly List<(RectangleF Area, Parqueadero Plaza)> _dibujadas = new List<(RectangleF, Parqueadero)>();
         private Parqueadero? _seleccionada;
+        private readonly ToolTip _detalle = new ToolTip();
         private bool _datosCargados;
 
         public FrMapa()
         {
             InitializeComponent();
+            Estilo.Aplicar(this);
+            btnConfigurar.Visible = Sesion.EsAdmin;
         }
 
         private async void FrMapa_Load(object sender, EventArgs e)
@@ -33,15 +39,17 @@ namespace ParkFlow.Presentacion
 
             try
             {
-                // La lectura de la base se hace en segundo plano para no congelar la pantalla
                 await Task.Run(() =>
                 {
                     _parqueaderos = RepositoryParqueaderos.GetInstance(new ParqueaderoSqlStore());
                     _zonas = RepositoryZonas.GetInstance(new ZonasSqlStore());
                     _personas = RepositoryPersonas.GetInstance(new PersonaSqlStore());
+                    _estancias = RepositoryEstancias.GetInstance(new EstanciaSqlStore());
+                    _configuraciones = RepositoryConfiguracion.GetInstance(new ConfiguracionSqlStore());
                 });
 
                 _datosCargados = true;
+                CargarConfiguracion();
                 Actualizar();
             }
             catch (MySqlException ex)
@@ -55,7 +63,6 @@ namespace ParkFlow.Presentacion
             }
         }
 
-        // Al volver desde Portería o Visitas se ve qué plazas se ocuparon o liberaron
         private void FrMapa_Activated(object sender, EventArgs e)
         {
             if (_datosCargados) Actualizar();
@@ -66,11 +73,65 @@ namespace ParkFlow.Presentacion
             if (_datosCargados) Actualizar();
         }
 
+        private void CargarConfiguracion()
+        {
+            ConfiguracionParqueadero? vigente = _configuraciones?.GetVigente();
+            _terreno = vigente?.Distribucion();
+
+            bool vertical = vigente?.Orientacion == GeneradorDistribucion.Vertical;
+            double ancho = vigente?.AnchoPlaza ?? 2.5;
+            double largo = vigente?.LargoPlaza ?? 5.0;
+            AnchoPlaza = vertical ? largo : ancho;
+            LargoPlaza = vertical ? ancho : largo;
+
+            btnConfigurar.Text = _parqueaderos != null && _parqueaderos.GetActivas().Any()
+                ? "Reconfigurar"
+                : "Configurar";
+        }
+
+        private void btnConfigurar_Click(object sender, EventArgs e)
+        {
+            if (!Sesion.EsAdmin || _parqueaderos == null || _estancias == null) return;
+
+            bool reconfigurar = _parqueaderos.GetActivas().Any();
+            if (reconfigurar)
+            {
+                int dentro = _estancias.GetActivas().Count();
+                int ocupadas = _parqueaderos.GetActivas().Count(p => !p.Libre);
+                if (dentro > 0 || ocupadas > 0)
+                {
+                    Mensajes.Aviso($"Hay {Math.Max(dentro, ocupadas)} vehículos dentro del parqueadero. " +
+                                   "Registre su salida antes de reconfigurar.", "Mapa de plazas");
+                    return;
+                }
+
+                if (!Mensajes.Confirmar("Reconfigurar cambia la distribución de todas las plazas y las rutas.\n" +
+                                        "Se cerrarán las demás ventanas abiertas. ¿Desea continuar?", "Mapa de plazas"))
+                {
+                    return;
+                }
+
+                foreach (Form ventana in MdiParent?.MdiChildren ?? Array.Empty<Form>())
+                {
+                    if (ventana != this) ventana.Close();
+                }
+            }
+
+            using FrConfiguracion configuracion = new FrConfiguracion(reconfigurar);
+            if (configuracion.ShowDialog(this) == DialogResult.OK)
+            {
+                _seleccionada = null;
+                _detalle.Hide(pbMapa);
+                CargarConfiguracion();
+                Actualizar();
+            }
+        }
+
         private void Actualizar()
         {
             if (_parqueaderos == null) return;
 
-            List<Parqueadero> plazas = _parqueaderos.GetAll().ToList();
+            List<Parqueadero> plazas = _parqueaderos.GetActivas().ToList();
             int libres = plazas.Count(p => p.Libre);
             int ocupadas = plazas.Count - libres;
             double porcentaje = plazas.Count == 0 ? 0 : ocupadas * 100.0 / plazas.Count;
@@ -80,7 +141,6 @@ namespace ParkFlow.Presentacion
             if (_seleccionada != null)
             {
                 _seleccionada = plazas.FirstOrDefault(p => p.Id == _seleccionada.Id);
-                MostrarDetalle();
             }
             pbMapa.Invalidate();
         }
@@ -101,30 +161,30 @@ namespace ParkFlow.Presentacion
                     break;
                 }
             }
-            MostrarDetalle();
+            if (_seleccionada == null)
+            {
+                _detalle.Hide(pbMapa);
+            }
+            else
+            {
+                _detalle.Show(TextoDetalle(_seleccionada), pbMapa, e.X + 14, e.Y + 14, 8000);
+            }
             pbMapa.Invalidate();
         }
 
-        private void MostrarDetalle()
+        private string TextoDetalle(Parqueadero p)
         {
-            if (_seleccionada == null)
-            {
-                lblDetalle.Text = "Haga clic en una plaza para ver su detalle.";
-                return;
-            }
-
-            Parqueadero p = _seleccionada;
             string estado = p.Libre ? "Libre" : $"Ocupada por {p.VehiculoPlaca}";
             string zona = _zonas?.GetById(p.IdZona)?.Nombre ?? "";
-            string detalle = $"{p.Codigo}   ·   {zona}   ·   {NombreTipo(p.Tipo)}   ·   {estado}";
+            string detalle = $"{p.Codigo} · {zona}\n{NombreTipo(p.Tipo)}\n{estado}";
 
             if (!string.IsNullOrEmpty(p.PersonaDocumento))
             {
                 Persona? dueno = _personas?.GetById(p.PersonaDocumento);
                 string nombre = dueno == null ? p.PersonaDocumento : $"{dueno.Nombre} {dueno.Apellido}";
-                detalle += $"   ·   Plaza fija de {nombre}";
+                detalle += $"\nPlaza fija de {nombre}";
             }
-            lblDetalle.Text = detalle;
+            return detalle;
         }
 
         private static string NombreTipo(string tipo)
@@ -138,13 +198,11 @@ namespace ParkFlow.Presentacion
             }
         }
 
-        // Nombre corto para que quepa dentro de la plaza dibujada
         private static string NombreCorto(string tipo)
         {
             return tipo == "MOVILIDAD_REDUCIDA" ? "Mov. red." : NombreTipo(tipo);
         }
 
-        // Dibuja cada plaza en su posición (coord_x, coord_y) con su tamaño real de 2,5 m × 5 m
         private void pbMapa_Paint(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -152,14 +210,17 @@ namespace ParkFlow.Presentacion
             g.Clear(Color.White);
             _dibujadas.Clear();
 
-            List<Parqueadero> plazas = _parqueaderos?.GetAll().ToList() ?? new List<Parqueadero>();
+            List<Parqueadero> plazas = _parqueaderos?.GetActivas().ToList() ?? new List<Parqueadero>();
             if (plazas.Count == 0)
             {
-                g.DrawString("No hay plazas registradas.", Font, Brushes.DimGray, 12, 12);
+                string texto = Sesion.EsAdmin
+                    ? "No hay plazas. Use el botón Configurar para generar el parqueadero a partir de las medidas del terreno."
+                    : "No hay plazas. El administrador debe configurar el parqueadero.";
+                g.DrawString(texto, Font, Brushes.DimGray, 12, 12);
                 return;
             }
 
-            const double bordeZona = 1.0;   // metros de margen alrededor de cada zona
+            const double bordeZona = 1.0;
             const int margen = 40;
             const int altoLeyenda = 34;
 
@@ -167,6 +228,14 @@ namespace ParkFlow.Presentacion
             double maxX = plazas.Max(p => p.CoordX) + AnchoPlaza / 2 + bordeZona;
             double minY = plazas.Min(p => p.CoordY) - LargoPlaza / 2 - bordeZona;
             double maxY = plazas.Max(p => p.CoordY) + LargoPlaza / 2 + bordeZona;
+
+            if (_terreno != null)
+            {
+                minX = Math.Min(minX, 0);
+                minY = Math.Min(minY, 0);
+                maxX = Math.Max(maxX, _terreno.Parametros.AnchoTerreno);
+                maxY = Math.Max(maxY, _terreno.Parametros.LargoTerreno);
+            }
 
             int ancho = pbMapa.ClientSize.Width;
             int alto = pbMapa.ClientSize.Height;
@@ -177,7 +246,6 @@ namespace ParkFlow.Presentacion
             double sobranteX = (ancho - 2 * margen - (maxX - minX) * escala) / 2;
             double sobranteY = (alto - 2 * margen - altoLeyenda - (maxY - minY) * escala) / 2;
 
-            // En el plano y crece hacia arriba; en la pantalla crece hacia abajo
             RectangleF APantalla(double x1, double y1, double x2, double y2)
             {
                 float izquierda = (float)(margen + sobranteX + (x1 - minX) * escala);
@@ -195,8 +263,13 @@ namespace ParkFlow.Presentacion
             using SolidBrush brochaMovilidad = new SolidBrush(Color.FromArgb(40, 90, 170));
             using StringFormat centrado = new StringFormat { Alignment = StringAlignment.Center };
 
-            // Zonas: un recuadro punteado alrededor de sus plazas, con el nombre encima
-            foreach (IGrouping<int, Parqueadero> grupo in plazas.GroupBy(p => p.IdZona))
+            if (_terreno != null)
+            {
+                Transformacion t = new Transformacion(pbMapa.ClientRectangle, minX, minY, maxX, maxY, margen, altoLeyenda);
+                DibujoParqueadero.DibujarTerreno(g, t, _terreno);
+            }
+
+            foreach (IGrouping<int, Parqueadero> grupo in _terreno == null ? plazas.GroupBy(p => p.IdZona) : Enumerable.Empty<IGrouping<int, Parqueadero>>())
             {
                 RectangleF r = APantalla(
                     grupo.Min(p => p.CoordX) - AnchoPlaza / 2 - bordeZona / 2,
@@ -209,7 +282,6 @@ namespace ParkFlow.Presentacion
                 g.DrawString(nombreZona, fuenteZona, Brushes.DimGray, r.X, r.Y - 22);
             }
 
-            // Plazas
             foreach (Parqueadero p in plazas)
             {
                 RectangleF r = APantalla(p.CoordX - AnchoPlaza / 2, p.CoordY - LargoPlaza / 2,
@@ -219,17 +291,24 @@ namespace ParkFlow.Presentacion
                 g.FillRectangle(p.Libre ? brochaLibre : brochaOcupada, r);
                 g.DrawRectangle(Pens.DimGray, r.X, r.Y, r.Width, r.Height);
 
-                // Franja azul arriba para las plazas de movilidad reducida
                 if (p.Tipo == "MOVILIDAD_REDUCIDA")
                 {
                     g.FillRectangle(brochaMovilidad, r.X + 1, r.Y + 1, r.Width - 1, Math.Min(10, r.Height / 6));
                 }
 
                 float centroX = r.X + r.Width / 2;
-                float y = r.Y + r.Height / 2 - 26;
-                g.DrawString(p.Codigo, fuenteCodigo, Brushes.Black, centroX, y, centrado);
-                g.DrawString(NombreCorto(p.Tipo), fuenteTexto, Brushes.Black, centroX, y + 20, centrado);
-                g.DrawString(p.Libre ? "Libre" : p.VehiculoPlaca, fuenteTexto, Brushes.Black, centroX, y + 36, centrado);
+                if (r.Height >= 64 && r.Width >= 54)
+                {
+                    float y = r.Y + r.Height / 2 - 26;
+                    g.DrawString(p.Codigo, fuenteCodigo, Brushes.Black, centroX, y, centrado);
+                    g.DrawString(NombreCorto(p.Tipo), fuenteTexto, Brushes.Black, centroX, y + 20, centrado);
+                    g.DrawString(p.Libre ? "Libre" : p.VehiculoPlaca, fuenteTexto, Brushes.Black, centroX, y + 36, centrado);
+                }
+                else if (r.Height >= 14 && r.Width >= 26)
+                {
+                    using StringFormat medio = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                    g.DrawString(p.Codigo, fuenteTexto, Brushes.Black, r, medio);
+                }
 
                 if (_seleccionada != null && _seleccionada.Id == p.Id)
                 {
