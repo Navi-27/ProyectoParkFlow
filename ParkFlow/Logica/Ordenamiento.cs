@@ -42,5 +42,36 @@ namespace ParkFlow.Logica
             }
         }
 
+        public static void OrdenarVisitas(Lista<Registro> visitas, string campo)
+        {
+            switch (campo)
+            {
+                case "Más recientes":
+                    visitas.Sort((a, b) => b.FechaIngreso.CompareTo(a.FechaIngreso));
+                    break;
+                case "Doc. visitante":
+                    visitas.Sort((a, b) => a.PersonaVisitante.CompareTo(b.PersonaVisitante));
+                    break;
+                case "Doc. residente":
+                    visitas.Sort((a, b) => a.PersonaVisitada.CompareTo(b.PersonaVisitada));
+                    break;
+            }
+        }
+
+        public static void OrdenarEstancias(Lista<Estancia> estancias, string campo)
+        {
+            switch (campo)
+            {
+                case "Más recientes":
+                    estancias.Sort((a, b) => b.FechaLlegada.CompareTo(a.FechaLlegada));
+                    break;
+                case "Placa":
+                    estancias.Sort((a, b) => a.VehiculoPlaca.CompareTo(b.VehiculoPlaca));
+                    break;
+                case "Más tiempo":
+                    estancias.Sort((a, b) => b.TiempoOcupado.CompareTo(a.TiempoOcupado));
+                    break;
+            }
+        }
     }
 }

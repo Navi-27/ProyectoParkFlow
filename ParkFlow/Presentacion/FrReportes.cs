@@ -77,8 +77,8 @@ namespace ParkFlow.Presentacion
                    })
                    .ToList();
             }
-                   );
-
+            );
+            if (lstReportes.Text != "Vehículos") return;
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
@@ -93,6 +93,10 @@ namespace ParkFlow.Presentacion
             lblValor2.Text = _vehiculos.GetAll().Count(v => v.Tipo() == "CARRO").ToString();
             lblValor3.Text = _vehiculos.GetAll().Count(v => v.Tipo() == "MOTO").ToString();
             lblValor4.Text = _estancias.GetActivas().Count().ToString();
+
+            pnlProgress.Visible = false;
+            pnlProgress.BackgroundImage?.Dispose();
+            pnlProgress.BackgroundImage = null;
         }
 
         private async Task ReportePlazas()
@@ -101,7 +105,7 @@ namespace ParkFlow.Presentacion
 
             var datos = await Task.Run(() =>
             {
-                Thread.Sleep(3000);
+                Thread.Sleep(1000);
                 return _parqueaderos.GetActivas()
                      .Select(p => new
                      {
@@ -116,7 +120,7 @@ namespace ParkFlow.Presentacion
 
 
             });
-
+            if (lstReportes.Text != "Ocupación de plazas") return;
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
@@ -129,15 +133,19 @@ namespace ParkFlow.Presentacion
             lblValor2.Text = _parqueaderos.GetActivas().Count(p => !p.Libre).ToString();
             lblValor3.Text = _parqueaderos.GetActivas().Count(p => p.Libre).ToString();
             lblValor4.Text = _parqueaderos.GetActivas().Count(p => p.Libre && p.Tipo == "VISITANTE").ToString();
+
+            pnlProgress.Visible = false;
+            pnlProgress.BackgroundImage?.Dispose();
+            pnlProgress.BackgroundImage = null;
         }
-        
+
         private async Task ReporteResidentes()
         {
             if (_personas == null || _vehiculos == null || _parqueaderos == null || _casas == null) return;
 
             var datos = await Task.Run(() =>
             {
-                Thread.Sleep(3000);
+                Thread.Sleep(5000);
                 return _personas.GetAll()
                  .Where(r => r is Residente)
                   .Select(r => new
@@ -159,6 +167,7 @@ namespace ParkFlow.Presentacion
 
             });
 
+            if (lstReportes.Text != "Residentes") return;
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
@@ -175,6 +184,10 @@ namespace ParkFlow.Presentacion
                             .ToString();
             lblValor3.Text = _parqueaderos.GetAll().Count(p => p.PersonaDocumento != "").ToString();
             lblValor4.Text = _personas.GetAll().Count(p => p.MovilidadReducida && p is Residente).ToString();
+
+            pnlProgress.Visible = false;
+            pnlProgress.BackgroundImage?.Dispose();
+            pnlProgress.BackgroundImage = null;
         }
 
         private async Task ReporteVisitas()
@@ -204,8 +217,8 @@ namespace ParkFlow.Presentacion
 
                    })
                    .ToList();
-            });               
-
+            });
+            if (lstReportes.Text != "Visitas") return;
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
@@ -223,6 +236,11 @@ namespace ParkFlow.Presentacion
                                 .Select(r => r.TiempoVisita.TotalHours)
                                 .DefaultIfEmpty(0)
                                 .Average(), 1) + " horas";
+
+
+            pnlProgress.Visible = false;
+            pnlProgress.BackgroundImage?.Dispose();
+            pnlProgress.BackgroundImage = null;
         }
 
         private async Task ReportePorteria()
@@ -233,7 +251,6 @@ namespace ParkFlow.Presentacion
             {
                 Thread.Sleep(3000);
                 return _estancias.GetAll()
-
                 .GroupBy(g => g.VehiculoPlaca)
                   .Select(g => new
                   {
@@ -250,8 +267,8 @@ namespace ParkFlow.Presentacion
                   })
                 .ToList();
             });
-                 
 
+            if (lstReportes.Text != "Movimientos de portería") return;
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
 
@@ -271,6 +288,10 @@ namespace ParkFlow.Presentacion
                                  .Select(e => e.TiempoOcupado.TotalHours)
                                  .DefaultIfEmpty(0)
                                  .Average(), 1) + " horas";
+
+            pnlProgress.Visible = false;
+            pnlProgress.BackgroundImage?.Dispose();
+            pnlProgress.BackgroundImage = null;
         }
 
         private void LimpiarReporte()
@@ -287,10 +308,12 @@ namespace ParkFlow.Presentacion
 
         }
 
-        private async void btnGenerar_Click(object sender, EventArgs e)
+        private async void lstReportes_Click(object sender, EventArgs e)
         {
-            btnGenerar.Enabled = false;
+            if (lstReportes.SelectedItem == null) return;
+
             LimpiarReporte();
+            pnlProgress.BackgroundImage?.Dispose();
             Bitmap foto = new Bitmap(pnlDerecha.Width, pnlDerecha.Height);
             pnlDerecha.DrawToBitmap(foto, new Rectangle(0, 0, foto.Width, foto.Height));
             using (Graphics g = Graphics.FromImage(foto))
@@ -321,19 +344,12 @@ namespace ParkFlow.Presentacion
                     case "Movimientos de portería":
                         await ReportePorteria();
                         break;
-                    default:
-                        Mensajes.Aviso("No se puede generar el reporte debe elegir una opción de reporte ", "Reportes");
-                        break;
                 }
             }
-            finally
+            catch (MySqlException ex)
             {
-                btnGenerar.Enabled = true;
-                pnlProgress.Visible = false;
-                pnlProgress.BackgroundImage?.Dispose();
-                pnlProgress.BackgroundImage = null;
+                Mensajes.Error("No se pudo generar el reporte:", ex, "Reportes");
             }
-
         }
     }
 }

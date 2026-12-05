@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+﻿using ParkFlow.DynamicStructure;
 using MySqlConnector;
 using ParkFlow.Infraestructure;
 using ParkFlow.Logica;
@@ -37,6 +37,7 @@ namespace ParkFlow.Presentacion
                 _registros = RepositoryRegistros.GetInstance(new RegistroSqlStore());
 
                 CargarResidentes();
+                cmbOrdenar.SelectedIndex = 0;
                 CargarVisitas();
                 Limpiar();
             }
@@ -53,11 +54,17 @@ namespace ParkFlow.Presentacion
 
             string texto = txtBuscar.Text.Trim();
 
+            Lista<Registro> visitas = new Lista<Registro>(_registros.GetAll()
+                .Where(r => r.PersonaVisitante.Contains(texto) || r.PersonaVisitada.Contains(texto)));
+
+            if (cmbOrdenar.SelectedItem != null)
+            {
+                Ordenamiento.OrdenarVisitas(visitas, cmbOrdenar.Text);
+            }
+
             dgvVisitas.AutoGenerateColumns = false;
             dgvVisitas.DataSource = null;
-            dgvVisitas.DataSource = _registros.GetAll()
-                .Where(r => r.PersonaVisitante.Contains(texto) || r.PersonaVisitada.Contains(texto))
-                .OrderByDescending(r => r.FechaIngreso)
+            dgvVisitas.DataSource = visitas
                 .Select(r => new
                 {
                     r.Id,
@@ -400,6 +407,11 @@ namespace ParkFlow.Presentacion
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();
+        }
+
+        private void cmbOrdenar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarVisitas();
         }
 
         private void FrVisitas_Activated(object sender, EventArgs e)

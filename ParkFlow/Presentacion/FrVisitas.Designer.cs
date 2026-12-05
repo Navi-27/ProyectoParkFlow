@@ -69,6 +69,7 @@
             tlpLista = new TableLayoutPanel();
             pnlBuscar = new Panel();
             txtBuscar = new TextBox();
+            cmbOrdenar = new ComboBox();
             lblLupa = new Label();
             btnRegistrarSalida = new Button();
             dgvVisitas = new DataGridView();
@@ -559,6 +560,7 @@
             // 
             pnlBuscar.Controls.Add(txtBuscar);
             pnlBuscar.Controls.Add(lblLupa);
+            pnlBuscar.Controls.Add(cmbOrdenar);
             pnlBuscar.Name = "pnlBuscar";
             pnlBuscar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlBuscar.BackColor = Color.White;
@@ -578,6 +580,18 @@
             txtBuscar.BorderStyle = BorderStyle.None;
             txtBuscar.PlaceholderText = "Buscar por documento o nombre";
             txtBuscar.TextChanged += txtBuscar_TextChanged;
+            // 
+            // cmbOrdenar
+            // 
+            cmbOrdenar.Dock = DockStyle.Right;
+            cmbOrdenar.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbOrdenar.FlatStyle = FlatStyle.Flat;
+            cmbOrdenar.FormattingEnabled = true;
+            cmbOrdenar.Items.AddRange(new object[] { "Más recientes", "Doc. visitante", "Doc. residente" });
+            cmbOrdenar.Name = "cmbOrdenar";
+            cmbOrdenar.Size = new Size(140, 28);
+            cmbOrdenar.TabIndex = 2;
+            cmbOrdenar.SelectedIndexChanged += cmbOrdenar_SelectedIndexChanged;
             // 
             // lblLupa
             // 
@@ -806,6 +820,7 @@
         private TableLayoutPanel tlpLista;
         private Panel pnlBuscar;
         private TextBox txtBuscar;
+        private ComboBox cmbOrdenar;
         private Label lblLupa;
         private Button btnRegistrarSalida;
         private DataGridView dgvVisitas;

@@ -1,4 +1,5 @@
 ﻿using MySqlConnector;
+using ParkFlow.DynamicStructure;
 using ParkFlow.Infraestructure;
 using ParkFlow.Logica;
 using ParkFlow.Persistence;
@@ -21,6 +22,7 @@ namespace ParkFlow.Presentacion
         private RepositoryEstancias? _estancias;
         private int? _idEstanciaSeleccionada;
         private AsignadorPlazas? _asignador;
+        private ArbolPlacas _arbol = new ArbolPlacas();
 
         private RepositoryRegistros? _registro;
         private void FrPorteria_Load(object sender, EventArgs e)
@@ -33,6 +35,7 @@ namespace ParkFlow.Presentacion
                 _estancias = RepositoryEstancias.GetInstance(new EstanciaSqlStore());
                 _registro = RepositoryRegistros.GetInstance(new  RegistroSqlStore());
 
+                cmbOrdenar.SelectedIndex = 0;
                 CargarContadores();
                 CargarVehiculos();
             }
@@ -42,6 +45,7 @@ namespace ParkFlow.Presentacion
                 Mensajes.Error("No se pudieron cargar los datos de portería:", ex, "Portería");
             }
 
+            CargarArbol();
             CargarRutas();
         }
 
@@ -82,11 +86,17 @@ namespace ParkFlow.Presentacion
 
             string texto = txtBuscar.Text.Trim();
 
+            Lista<Estancia> estancias = new Lista<Estancia>(_estancias.GetAll()
+                .Where(e => e.VehiculoPlaca.Contains(texto)));
+
+            if (cmbOrdenar.SelectedItem != null)
+            {
+                Ordenamiento.OrdenarEstancias(estancias, cmbOrdenar.Text);
+            }
+
             dgvDentro.AutoGenerateColumns = false;
             dgvDentro.DataSource = null;
-            dgvDentro.DataSource = _estancias.GetAll()
-                .Where(e => e.VehiculoPlaca.Contains(texto))
-                .OrderByDescending(e => e.FechaLlegada)
+            dgvDentro.DataSource = estancias
                 .Select(e => new
                 {
                     e.Id,
@@ -129,7 +139,7 @@ namespace ParkFlow.Presentacion
                 return;
             }
 
-            Vehiculo? vehiculo = _vehiculos.GetById(placa);
+            Vehiculo? vehiculo = _arbol.Buscar(placa);
             if (vehiculo == null)
             {
                 Mensajes.Aviso("Ese vehículo no está registrado.", "Portería");
@@ -194,7 +204,7 @@ namespace ParkFlow.Presentacion
             string placa = txtPlaca.Text.Trim();
             if (placa == "") return;
 
-            Vehiculo? vehiculo = _vehiculos.GetById(placa);
+            Vehiculo? vehiculo = _arbol.Buscar(placa);
             if (vehiculo == null)
             {
                 FormHelper.LimpiarCampos(txtPropietario, txtPlaza, txtRuta);
@@ -289,10 +299,27 @@ namespace ParkFlow.Presentacion
             }
         }
 
+        private void cmbOrdenar_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            CargarVehiculos();
+        }
+
         private void FrPorteria_Activated(object sender, EventArgs e)
         {
+            CargarArbol();
             CargarContadores();
             CargarVehiculos();
+        }
+
+        private void CargarArbol()
+        {
+            if (_vehiculos == null) return;
+
+            _arbol = new ArbolPlacas();
+            foreach (Vehiculo v in _vehiculos.GetAll().OrderBy(x => Guid.NewGuid()))
+            {
+                _arbol.Insertar(v);
+            }
         }
     }
 }

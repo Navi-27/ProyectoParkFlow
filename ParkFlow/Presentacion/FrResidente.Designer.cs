@@ -28,10 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle estiloEncabezado = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloCeldas = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloMovilidad = new DataGridViewCellStyle();
-            DataGridViewCellStyle estiloVehiculos = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tlpPrincipal = new TableLayoutPanel();
             lblTitulo = new Label();
             pnlFormulario = new Panel();
@@ -117,8 +116,10 @@
             tlpPrincipal.SetColumnSpan(lblTitulo, 2);
             lblTitulo.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             lblTitulo.ForeColor = Color.FromArgb(31, 41, 55);
+            lblTitulo.Location = new Point(32, 22);
             lblTitulo.Margin = new Padding(0, 0, 0, 20);
             lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(164, 40);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Residentes";
             // 
@@ -129,10 +130,11 @@
             pnlFormulario.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             pnlFormulario.BackColor = Color.White;
             pnlFormulario.Controls.Add(tlpCampos);
+            pnlFormulario.Location = new Point(32, 82);
             pnlFormulario.Margin = new Padding(0, 0, 24, 0);
             pnlFormulario.Name = "pnlFormulario";
             pnlFormulario.Padding = new Padding(32, 28, 32, 32);
-            pnlFormulario.Size = new Size(540, 520);
+            pnlFormulario.Size = new Size(536, 506);
             pnlFormulario.TabIndex = 1;
             // 
             // tlpCampos
@@ -157,6 +159,7 @@
             tlpCampos.Controls.Add(chkMovilidad, 0, 8);
             tlpCampos.Controls.Add(tlpBotones, 0, 9);
             tlpCampos.Dock = DockStyle.Top;
+            tlpCampos.Location = new Point(32, 28);
             tlpCampos.Name = "tlpCampos";
             tlpCampos.RowCount = 10;
             tlpCampos.RowStyles.Add(new RowStyle());
@@ -169,7 +172,7 @@
             tlpCampos.RowStyles.Add(new RowStyle());
             tlpCampos.RowStyles.Add(new RowStyle());
             tlpCampos.RowStyles.Add(new RowStyle());
-            tlpCampos.Size = new Size(476, 460);
+            tlpCampos.Size = new Size(472, 446);
             tlpCampos.TabIndex = 0;
             // 
             // label1
@@ -177,8 +180,10 @@
             label1.AutoSize = true;
             tlpCampos.SetColumnSpan(label1, 2);
             label1.ForeColor = Color.FromArgb(107, 114, 128);
+            label1.Location = new Point(0, 0);
             label1.Margin = new Padding(0, 0, 0, 3);
             label1.Name = "label1";
+            label1.Size = new Size(140, 20);
             label1.TabIndex = 20;
             label1.Text = "Tipo de documento";
             // 
@@ -188,10 +193,11 @@
             pnlTipoDocumento.BackColor = Color.White;
             tlpCampos.SetColumnSpan(pnlTipoDocumento, 2);
             pnlTipoDocumento.Controls.Add(cmbTipoDocumento);
+            pnlTipoDocumento.Location = new Point(0, 23);
             pnlTipoDocumento.Margin = new Padding(0, 0, 0, 18);
             pnlTipoDocumento.Name = "pnlTipoDocumento";
             pnlTipoDocumento.Padding = new Padding(6, 4, 4, 3);
-            pnlTipoDocumento.Size = new Size(476, 36);
+            pnlTipoDocumento.Size = new Size(472, 36);
             pnlTipoDocumento.TabIndex = 0;
             pnlTipoDocumento.Click += campo_Click;
             pnlTipoDocumento.Paint += campo_Paint;
@@ -209,17 +215,21 @@
             cmbTipoDocumento.ForeColor = Color.FromArgb(31, 41, 55);
             cmbTipoDocumento.FormattingEnabled = true;
             cmbTipoDocumento.ItemHeight = 22;
-            cmbTipoDocumento.DrawItem += combo_DrawItem;
             cmbTipoDocumento.Items.AddRange(new object[] { "CC - Cédula de Ciudadanía", "CE - Cédula de Extranjería", "TI - Tarjeta de Identidad", "PA - Pasaporte", "DNI - Documento Nacional de Identidad" });
+            cmbTipoDocumento.Location = new Point(6, 4);
             cmbTipoDocumento.Name = "cmbTipoDocumento";
+            cmbTipoDocumento.Size = new Size(462, 28);
             cmbTipoDocumento.TabIndex = 0;
+            cmbTipoDocumento.DrawItem += combo_DrawItem;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.ForeColor = Color.FromArgb(107, 114, 128);
+            label2.Location = new Point(0, 77);
             label2.Margin = new Padding(0, 0, 0, 3);
             label2.Name = "label2";
+            label2.Size = new Size(87, 20);
             label2.TabIndex = 21;
             label2.Text = "Documento";
             // 
@@ -228,10 +238,11 @@
             pnlDocumento.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlDocumento.BackColor = Color.White;
             pnlDocumento.Controls.Add(txtDocumento);
+            pnlDocumento.Location = new Point(0, 100);
             pnlDocumento.Margin = new Padding(0, 0, 12, 18);
             pnlDocumento.Name = "pnlDocumento";
             pnlDocumento.Padding = new Padding(10, 8, 10, 6);
-            pnlDocumento.Size = new Size(226, 36);
+            pnlDocumento.Size = new Size(224, 36);
             pnlDocumento.TabIndex = 1;
             pnlDocumento.Click += campo_Click;
             pnlDocumento.Paint += campo_Paint;
@@ -245,16 +256,20 @@
             txtDocumento.BorderStyle = BorderStyle.None;
             txtDocumento.Dock = DockStyle.Fill;
             txtDocumento.ForeColor = Color.FromArgb(31, 41, 55);
+            txtDocumento.Location = new Point(10, 8);
             txtDocumento.MaxLength = 20;
             txtDocumento.Name = "txtDocumento";
+            txtDocumento.Size = new Size(204, 20);
             txtDocumento.TabIndex = 0;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.ForeColor = Color.FromArgb(107, 114, 128);
+            label5.Location = new Point(244, 77);
             label5.Margin = new Padding(8, 0, 0, 3);
             label5.Name = "label5";
+            label5.Size = new Size(67, 20);
             label5.TabIndex = 22;
             label5.Text = "Teléfono";
             // 
@@ -263,10 +278,11 @@
             pnlTelefono.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlTelefono.BackColor = Color.White;
             pnlTelefono.Controls.Add(txtTelefono);
+            pnlTelefono.Location = new Point(248, 100);
             pnlTelefono.Margin = new Padding(12, 0, 0, 18);
             pnlTelefono.Name = "pnlTelefono";
             pnlTelefono.Padding = new Padding(10, 8, 10, 6);
-            pnlTelefono.Size = new Size(226, 36);
+            pnlTelefono.Size = new Size(224, 36);
             pnlTelefono.TabIndex = 2;
             pnlTelefono.Click += campo_Click;
             pnlTelefono.Paint += campo_Paint;
@@ -280,16 +296,20 @@
             txtTelefono.BorderStyle = BorderStyle.None;
             txtTelefono.Dock = DockStyle.Fill;
             txtTelefono.ForeColor = Color.FromArgb(31, 41, 55);
+            txtTelefono.Location = new Point(10, 8);
             txtTelefono.MaxLength = 15;
             txtTelefono.Name = "txtTelefono";
+            txtTelefono.Size = new Size(204, 20);
             txtTelefono.TabIndex = 0;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.ForeColor = Color.FromArgb(107, 114, 128);
+            label3.Location = new Point(0, 154);
             label3.Margin = new Padding(0, 0, 0, 3);
             label3.Name = "label3";
+            label3.Size = new Size(64, 20);
             label3.TabIndex = 23;
             label3.Text = "Nombre";
             // 
@@ -298,10 +318,11 @@
             pnlNombre.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlNombre.BackColor = Color.White;
             pnlNombre.Controls.Add(txtNombre);
+            pnlNombre.Location = new Point(0, 177);
             pnlNombre.Margin = new Padding(0, 0, 12, 18);
             pnlNombre.Name = "pnlNombre";
             pnlNombre.Padding = new Padding(10, 8, 10, 6);
-            pnlNombre.Size = new Size(226, 36);
+            pnlNombre.Size = new Size(224, 36);
             pnlNombre.TabIndex = 3;
             pnlNombre.Click += campo_Click;
             pnlNombre.Paint += campo_Paint;
@@ -316,16 +337,20 @@
             txtNombre.CharacterCasing = CharacterCasing.Upper;
             txtNombre.Dock = DockStyle.Fill;
             txtNombre.ForeColor = Color.FromArgb(31, 41, 55);
+            txtNombre.Location = new Point(10, 8);
             txtNombre.MaxLength = 45;
             txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(204, 20);
             txtNombre.TabIndex = 0;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.ForeColor = Color.FromArgb(107, 114, 128);
+            label4.Location = new Point(244, 154);
             label4.Margin = new Padding(8, 0, 0, 3);
             label4.Name = "label4";
+            label4.Size = new Size(72, 20);
             label4.TabIndex = 24;
             label4.Text = "Apellidos";
             // 
@@ -334,10 +359,11 @@
             pnlApellido.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlApellido.BackColor = Color.White;
             pnlApellido.Controls.Add(txtApellido);
+            pnlApellido.Location = new Point(248, 177);
             pnlApellido.Margin = new Padding(12, 0, 0, 18);
             pnlApellido.Name = "pnlApellido";
             pnlApellido.Padding = new Padding(10, 8, 10, 6);
-            pnlApellido.Size = new Size(226, 36);
+            pnlApellido.Size = new Size(224, 36);
             pnlApellido.TabIndex = 4;
             pnlApellido.Click += campo_Click;
             pnlApellido.Paint += campo_Paint;
@@ -352,8 +378,10 @@
             txtApellido.CharacterCasing = CharacterCasing.Upper;
             txtApellido.Dock = DockStyle.Fill;
             txtApellido.ForeColor = Color.FromArgb(31, 41, 55);
+            txtApellido.Location = new Point(10, 8);
             txtApellido.MaxLength = 100;
             txtApellido.Name = "txtApellido";
+            txtApellido.Size = new Size(204, 20);
             txtApellido.TabIndex = 0;
             // 
             // label6
@@ -361,8 +389,10 @@
             label6.AutoSize = true;
             tlpCampos.SetColumnSpan(label6, 2);
             label6.ForeColor = Color.FromArgb(107, 114, 128);
+            label6.Location = new Point(0, 231);
             label6.Margin = new Padding(0, 0, 0, 3);
             label6.Name = "label6";
+            label6.Size = new Size(54, 20);
             label6.TabIndex = 25;
             label6.Text = "Correo";
             // 
@@ -372,10 +402,11 @@
             pnlCorreo.BackColor = Color.White;
             tlpCampos.SetColumnSpan(pnlCorreo, 2);
             pnlCorreo.Controls.Add(txtCorreo);
+            pnlCorreo.Location = new Point(0, 254);
             pnlCorreo.Margin = new Padding(0, 0, 0, 18);
             pnlCorreo.Name = "pnlCorreo";
             pnlCorreo.Padding = new Padding(10, 8, 10, 6);
-            pnlCorreo.Size = new Size(476, 36);
+            pnlCorreo.Size = new Size(472, 36);
             pnlCorreo.TabIndex = 5;
             pnlCorreo.Click += campo_Click;
             pnlCorreo.Paint += campo_Paint;
@@ -389,8 +420,10 @@
             txtCorreo.BorderStyle = BorderStyle.None;
             txtCorreo.Dock = DockStyle.Fill;
             txtCorreo.ForeColor = Color.FromArgb(31, 41, 55);
+            txtCorreo.Location = new Point(10, 8);
             txtCorreo.MaxLength = 150;
             txtCorreo.Name = "txtCorreo";
+            txtCorreo.Size = new Size(452, 20);
             txtCorreo.TabIndex = 0;
             // 
             // chkMovilidad
@@ -398,8 +431,10 @@
             chkMovilidad.AutoSize = true;
             tlpCampos.SetColumnSpan(chkMovilidad, 2);
             chkMovilidad.ForeColor = Color.FromArgb(31, 41, 55);
+            chkMovilidad.Location = new Point(2, 312);
             chkMovilidad.Margin = new Padding(2, 4, 0, 18);
             chkMovilidad.Name = "chkMovilidad";
+            chkMovilidad.Size = new Size(160, 24);
             chkMovilidad.TabIndex = 6;
             chkMovilidad.Text = "Movilidad reducida";
             chkMovilidad.UseVisualStyleBackColor = true;
@@ -417,12 +452,13 @@
             tlpBotones.Controls.Add(btnActualizar, 1, 0);
             tlpBotones.Controls.Add(btnEliminar, 0, 1);
             tlpBotones.Controls.Add(btnLimpiar, 1, 1);
+            tlpBotones.Location = new Point(0, 354);
             tlpBotones.Margin = new Padding(0);
             tlpBotones.Name = "tlpBotones";
             tlpBotones.RowCount = 2;
             tlpBotones.RowStyles.Add(new RowStyle());
             tlpBotones.RowStyles.Add(new RowStyle());
-            tlpBotones.Size = new Size(476, 92);
+            tlpBotones.Size = new Size(472, 92);
             tlpBotones.TabIndex = 7;
             // 
             // btnAgregar
@@ -432,9 +468,10 @@
             btnAgregar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
             btnAgregar.FlatStyle = FlatStyle.Flat;
             btnAgregar.ForeColor = Color.FromArgb(31, 41, 55);
+            btnAgregar.Location = new Point(0, 0);
             btnAgregar.Margin = new Padding(0, 0, 12, 12);
             btnAgregar.Name = "btnAgregar";
-            btnAgregar.Size = new Size(226, 40);
+            btnAgregar.Size = new Size(224, 40);
             btnAgregar.TabIndex = 0;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = false;
@@ -448,9 +485,10 @@
             btnActualizar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
             btnActualizar.FlatStyle = FlatStyle.Flat;
             btnActualizar.ForeColor = Color.FromArgb(31, 41, 55);
+            btnActualizar.Location = new Point(248, 0);
             btnActualizar.Margin = new Padding(12, 0, 0, 12);
             btnActualizar.Name = "btnActualizar";
-            btnActualizar.Size = new Size(226, 40);
+            btnActualizar.Size = new Size(224, 40);
             btnActualizar.TabIndex = 1;
             btnActualizar.Text = "Actualizar";
             btnActualizar.UseVisualStyleBackColor = false;
@@ -464,9 +502,10 @@
             btnEliminar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
             btnEliminar.FlatStyle = FlatStyle.Flat;
             btnEliminar.ForeColor = Color.FromArgb(200, 50, 50);
+            btnEliminar.Location = new Point(0, 52);
             btnEliminar.Margin = new Padding(0, 0, 12, 0);
             btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(226, 40);
+            btnEliminar.Size = new Size(224, 40);
             btnEliminar.TabIndex = 2;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
@@ -480,9 +519,10 @@
             btnLimpiar.FlatAppearance.BorderColor = Color.FromArgb(210, 215, 222);
             btnLimpiar.FlatStyle = FlatStyle.Flat;
             btnLimpiar.ForeColor = Color.FromArgb(31, 41, 55);
+            btnLimpiar.Location = new Point(248, 52);
             btnLimpiar.Margin = new Padding(12, 0, 0, 0);
             btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.Size = new Size(226, 40);
+            btnLimpiar.Size = new Size(224, 40);
             btnLimpiar.TabIndex = 3;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = false;
@@ -494,10 +534,11 @@
             pnlLista.BackColor = Color.White;
             pnlLista.Controls.Add(tlpLista);
             pnlLista.Dock = DockStyle.Fill;
+            pnlLista.Location = new Point(592, 82);
             pnlLista.Margin = new Padding(0);
             pnlLista.Name = "pnlLista";
             pnlLista.Padding = new Padding(24);
-            pnlLista.Size = new Size(872, 704);
+            pnlLista.Size = new Size(876, 706);
             pnlLista.TabIndex = 2;
             // 
             // tlpLista
@@ -511,11 +552,12 @@
             tlpLista.Controls.Add(pnlOrdenar, 2, 0);
             tlpLista.Controls.Add(dgvResidentes, 0, 1);
             tlpLista.Dock = DockStyle.Fill;
+            tlpLista.Location = new Point(24, 24);
             tlpLista.Name = "tlpLista";
             tlpLista.RowCount = 2;
             tlpLista.RowStyles.Add(new RowStyle());
             tlpLista.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpLista.Size = new Size(824, 656);
+            tlpLista.Size = new Size(828, 658);
             tlpLista.TabIndex = 0;
             // 
             // pnlBuscar
@@ -524,10 +566,11 @@
             pnlBuscar.BackColor = Color.White;
             pnlBuscar.Controls.Add(txtBuscar);
             pnlBuscar.Controls.Add(lblLupa);
+            pnlBuscar.Location = new Point(0, 0);
             pnlBuscar.Margin = new Padding(0, 0, 0, 18);
             pnlBuscar.Name = "pnlBuscar";
             pnlBuscar.Padding = new Padding(8, 9, 10, 6);
-            pnlBuscar.Size = new Size(824, 38);
+            pnlBuscar.Size = new Size(566, 38);
             pnlBuscar.TabIndex = 0;
             pnlBuscar.Click += campo_Click;
             pnlBuscar.Paint += campo_Paint;
@@ -541,8 +584,10 @@
             txtBuscar.BorderStyle = BorderStyle.None;
             txtBuscar.Dock = DockStyle.Fill;
             txtBuscar.ForeColor = Color.FromArgb(31, 41, 55);
+            txtBuscar.Location = new Point(38, 9);
             txtBuscar.Name = "txtBuscar";
             txtBuscar.PlaceholderText = "Buscar residente por documento o nombre";
+            txtBuscar.Size = new Size(518, 20);
             txtBuscar.TabIndex = 0;
             txtBuscar.TextChanged += txtBuscar_TextChanged;
             // 
@@ -551,28 +596,32 @@
             lblLupa.Dock = DockStyle.Left;
             lblLupa.Font = new Font("Segoe MDL2 Assets", 9F);
             lblLupa.ForeColor = Color.FromArgb(107, 114, 128);
+            lblLupa.Location = new Point(8, 9);
             lblLupa.Name = "lblLupa";
             lblLupa.Size = new Size(30, 23);
             lblLupa.TabIndex = 1;
-            lblLupa.Text = "\uE721";
+            lblLupa.Text = "";
             lblLupa.TextAlign = ContentAlignment.MiddleLeft;
             lblLupa.Click += campo_Click;
-            //
+            // 
             // lblOrdenar
-            //
+            // 
             lblOrdenar.Anchor = AnchorStyles.Left;
             lblOrdenar.AutoSize = true;
             lblOrdenar.ForeColor = Color.FromArgb(107, 114, 128);
+            lblOrdenar.Location = new Point(582, 9);
             lblOrdenar.Margin = new Padding(16, 0, 6, 18);
             lblOrdenar.Name = "lblOrdenar";
+            lblOrdenar.Size = new Size(90, 20);
             lblOrdenar.TabIndex = 1;
             lblOrdenar.Text = "Ordenar por";
-            //
+            // 
             // pnlOrdenar
-            //
+            // 
             pnlOrdenar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             pnlOrdenar.BackColor = Color.White;
             pnlOrdenar.Controls.Add(cmbOrdenar);
+            pnlOrdenar.Location = new Point(678, 0);
             pnlOrdenar.Margin = new Padding(0, 0, 0, 18);
             pnlOrdenar.Name = "pnlOrdenar";
             pnlOrdenar.Padding = new Padding(6, 5, 4, 3);
@@ -583,9 +632,9 @@
             pnlOrdenar.Enter += campo_Redibujar;
             pnlOrdenar.Leave += campo_Redibujar;
             pnlOrdenar.Resize += campo_Redibujar;
-            //
+            // 
             // cmbOrdenar
-            //
+            // 
             cmbOrdenar.BackColor = Color.White;
             cmbOrdenar.Dock = DockStyle.Fill;
             cmbOrdenar.DrawMode = DrawMode.OwnerDrawFixed;
@@ -595,7 +644,9 @@
             cmbOrdenar.FormattingEnabled = true;
             cmbOrdenar.ItemHeight = 22;
             cmbOrdenar.Items.AddRange(new object[] { "Apellido", "Nombre", "Documento" });
+            cmbOrdenar.Location = new Point(6, 5);
             cmbOrdenar.Name = "cmbOrdenar";
+            cmbOrdenar.Size = new Size(140, 28);
             cmbOrdenar.TabIndex = 0;
             cmbOrdenar.DrawItem += combo_DrawItem;
             cmbOrdenar.SelectedIndexChanged += cmbOrdenar_SelectedIndexChanged;
@@ -610,30 +661,32 @@
             dgvResidentes.BorderStyle = BorderStyle.None;
             dgvResidentes.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvResidentes.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            estiloEncabezado.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            estiloEncabezado.BackColor = Color.White;
-            estiloEncabezado.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            estiloEncabezado.ForeColor = Color.FromArgb(107, 114, 128);
-            estiloEncabezado.Padding = new Padding(6, 0, 4, 0);
-            estiloEncabezado.SelectionBackColor = Color.White;
-            estiloEncabezado.SelectionForeColor = Color.FromArgb(107, 114, 128);
-            estiloEncabezado.WrapMode = DataGridViewTriState.False;
-            dgvResidentes.ColumnHeadersDefaultCellStyle = estiloEncabezado;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(107, 114, 128);
+            dataGridViewCellStyle1.Padding = new Padding(6, 0, 4, 0);
+            dataGridViewCellStyle1.SelectionBackColor = Color.White;
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(107, 114, 128);
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dgvResidentes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvResidentes.ColumnHeadersHeight = 42;
             dgvResidentes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvResidentes.Columns.AddRange(new DataGridViewColumn[] { colDocumento, colNombre, colApellido, colTelefono, colCorreo, colMovilidad, colVehiculos });
-            estiloCeldas.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            estiloCeldas.BackColor = Color.White;
-            estiloCeldas.Font = new Font("Segoe UI", 9F);
-            estiloCeldas.ForeColor = Color.FromArgb(31, 41, 55);
-            estiloCeldas.Padding = new Padding(6, 0, 4, 0);
-            estiloCeldas.SelectionBackColor = Color.FromArgb(232, 238, 248);
-            estiloCeldas.SelectionForeColor = Color.FromArgb(31, 41, 55);
-            estiloCeldas.WrapMode = DataGridViewTriState.False;
-            dgvResidentes.DefaultCellStyle = estiloCeldas;
+            tlpLista.SetColumnSpan(dgvResidentes, 3);
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(31, 41, 55);
+            dataGridViewCellStyle3.Padding = new Padding(6, 0, 4, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(232, 238, 248);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(31, 41, 55);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvResidentes.DefaultCellStyle = dataGridViewCellStyle3;
             dgvResidentes.Dock = DockStyle.Fill;
             dgvResidentes.EnableHeadersVisualStyles = false;
             dgvResidentes.GridColor = Color.FromArgb(225, 228, 233);
+            dgvResidentes.Location = new Point(0, 56);
             dgvResidentes.Margin = new Padding(0);
             dgvResidentes.MultiSelect = false;
             dgvResidentes.Name = "dgvResidentes";
@@ -642,9 +695,8 @@
             dgvResidentes.RowHeadersWidth = 51;
             dgvResidentes.RowTemplate.Height = 46;
             dgvResidentes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvResidentes.Size = new Size(824, 600);
+            dgvResidentes.Size = new Size(828, 602);
             dgvResidentes.TabIndex = 3;
-            tlpLista.SetColumnSpan(dgvResidentes, 3);
             dgvResidentes.CellClick += dgvResidentes_CellClick;
             dgvResidentes.CellContentClick += dgvResidentes_CellContentClick;
             dgvResidentes.CellFormatting += dgvResidentes_CellFormatting;
@@ -653,7 +705,6 @@
             // colDocumento
             // 
             colDocumento.DataPropertyName = "Id";
-            colDocumento.FillWeight = 100F;
             colDocumento.HeaderText = "Documento";
             colDocumento.MinimumWidth = 6;
             colDocumento.Name = "colDocumento";
@@ -671,7 +722,6 @@
             // colApellido
             // 
             colApellido.DataPropertyName = "Apellido";
-            colApellido.FillWeight = 100F;
             colApellido.HeaderText = "Apellido";
             colApellido.MinimumWidth = 6;
             colApellido.Name = "colApellido";
@@ -698,8 +748,8 @@
             // colMovilidad
             // 
             colMovilidad.DataPropertyName = "MovilidadReducida";
-            estiloMovilidad.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colMovilidad.DefaultCellStyle = estiloMovilidad;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colMovilidad.DefaultCellStyle = dataGridViewCellStyle2;
             colMovilidad.FillWeight = 126F;
             colMovilidad.HeaderText = "Mov. reducida";
             colMovilidad.MinimumWidth = 6;
@@ -708,8 +758,6 @@
             // 
             // colVehiculos
             // 
-            estiloVehiculos.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colVehiculos.DefaultCellStyle = estiloVehiculos;
             colVehiculos.FillWeight = 94F;
             colVehiculos.FlatStyle = FlatStyle.Flat;
             colVehiculos.HeaderText = "Vehículos";
@@ -738,7 +786,6 @@
             tlpCampos.ResumeLayout(false);
             tlpCampos.PerformLayout();
             pnlTipoDocumento.ResumeLayout(false);
-            pnlTipoDocumento.PerformLayout();
             pnlDocumento.ResumeLayout(false);
             pnlDocumento.PerformLayout();
             pnlTelefono.ResumeLayout(false);
@@ -750,13 +797,12 @@
             pnlCorreo.ResumeLayout(false);
             pnlCorreo.PerformLayout();
             tlpBotones.ResumeLayout(false);
-            tlpBotones.PerformLayout();
             pnlLista.ResumeLayout(false);
             tlpLista.ResumeLayout(false);
             tlpLista.PerformLayout();
-            pnlOrdenar.ResumeLayout(false);
             pnlBuscar.ResumeLayout(false);
             pnlBuscar.PerformLayout();
+            pnlOrdenar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvResidentes).EndInit();
             ResumeLayout(false);
         }
