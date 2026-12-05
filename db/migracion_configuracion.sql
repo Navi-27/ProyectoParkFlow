@@ -1,11 +1,7 @@
--- ParkFlow: configuración del parqueadero (solo para bases ya existentes)
--- Agrega la columna activa a las plazas y la tabla de configuraciones. No borra datos.
 USE `proyecto_integrador`;
 
--- 1. Plazas activas / desactivadas
 ALTER TABLE parqueo ADD COLUMN `activa` TINYINT(1) NOT NULL DEFAULT 1 AFTER `tipo`;
 
--- 2. Configuraciones del parqueadero
 CREATE TABLE IF NOT EXISTS `configuracion_parqueadero` (
   `id_configuracion` INT NOT NULL AUTO_INCREMENT,
   `ancho_terreno` DOUBLE NOT NULL,

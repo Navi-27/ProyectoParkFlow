@@ -1,9 +1,5 @@
--- ParkFlow: datos iniciales SIN plazas (correr después del esquema)
--- Sirve para mostrar la configuración inicial: al entrar como admin, ParkFlow abre el asistente
--- y genera las plazas y el grafo de rutas a partir de las medidas del terreno.
 USE `proyecto_integrador`;
 
--- 1. Personas
 INSERT INTO persona (documento, tipo_documento, nombre, apellido, telefono, correo, tipo_persona, movilidad_reducida) VALUES
 ('1001','CC','ANA','PÉREZ','3001112222','ana@mail.com','RESIDENTE',0),
 ('1002','CC','LUIS','GÓMEZ','3003334444','luis@mail.com','RESIDENTE',1),
@@ -16,12 +12,10 @@ INSERT INTO persona (documento, tipo_documento, nombre, apellido, telefono, corr
 ('3001','CC','ANDRÉS','MORALES','3071112222','admin@parkflow.com','EMPLEADO',0),
 ('3002','CC','DIANA','ROJAS','3073334444',NULL,'EMPLEADO',0);
 
--- 2. Usuarios
 INSERT INTO usuario (persona_documento, usuario, password, rol) VALUES
 ('3001', 'admin',   UPPER(SHA2('admin123', 256)),   'ADMIN'),
 ('3002', 'portero', UPPER(SHA2('portero123', 256)), 'PORTERO');
 
--- 3. Viviendas
 INSERT INTO vivienda (persona_documento, torre, piso, apartamento) VALUES
 ('1001','A1',3,301),
 ('1001','A1',5,502),
@@ -30,7 +24,6 @@ INSERT INTO vivienda (persona_documento, torre, piso, apartamento) VALUES
 ('1004','B1',2,201),
 ('1005','B1',6,601);
 
--- 4. Vehículos
 INSERT INTO vehiculo (placa, tipo_vehiculo, persona_documento, modelo, marca) VALUES
 ('ABC123','CARRO','1001','2020','Mazda'),
 ('DEF456','MOTO', '1001','2019','Yamaha'),
@@ -41,7 +34,6 @@ INSERT INTO vehiculo (placa, tipo_vehiculo, persona_documento, modelo, marca) VA
 ('VIS001','CARRO','2001','2016','Nissan'),
 ('VIS002','MOTO', '2002','2015','Honda');
 
--- 5. Visitas entre personas
 INSERT INTO registro (persona_visitante, persona_visitada, vivienda_id_vivienda, fecha_ingreso, fecha_salida) VALUES
 ('2001','1001', 1, '2026-10-11 14:00:00', NULL),
 ('2002','1003', 4, '2026-10-10 09:30:00', '2026-10-10 11:45:00'),

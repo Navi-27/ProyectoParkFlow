@@ -1,5 +1,3 @@
--- ParkFlow: esquema proyecto_integrador (borra y recrea todo; luego correr parkflow_datos_prueba.sql)
-
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -8,7 +6,6 @@ DROP SCHEMA IF EXISTS `proyecto_integrador`;
 CREATE SCHEMA `proyecto_integrador` DEFAULT CHARACTER SET utf8mb4;
 USE `proyecto_integrador`;
 
--- persona
 CREATE TABLE `persona` (
   `documento` VARCHAR(20) NOT NULL,
   `tipo_documento` ENUM('CC', 'TI', 'CE', 'PA', 'DNI') NOT NULL,
@@ -21,7 +18,6 @@ CREATE TABLE `persona` (
   PRIMARY KEY (`documento`)
 ) ENGINE = InnoDB;
 
--- usuario
 CREATE TABLE `usuario` (
   `id_usuario` INT NOT NULL AUTO_INCREMENT,
   `persona_documento` VARCHAR(20) NOT NULL,
@@ -37,7 +33,6 @@ CREATE TABLE `usuario` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- vehiculo
 CREATE TABLE `vehiculo` (
   `placa` VARCHAR(6) NOT NULL,
   `tipo_vehiculo` ENUM('CARRO', 'MOTO') NOT NULL DEFAULT 'CARRO',
@@ -52,7 +47,6 @@ CREATE TABLE `vehiculo` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- zona
 CREATE TABLE `zona` (
   `id_zona` INT NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NOT NULL,
@@ -62,7 +56,6 @@ CREATE TABLE `zona` (
   UNIQUE INDEX `uq_zona_nombre` (`nombre`)
 ) ENGINE = InnoDB;
 
--- vivienda
 CREATE TABLE `vivienda` (
   `id_vivienda` INT NOT NULL AUTO_INCREMENT,
   `persona_documento` VARCHAR(20) NOT NULL,
@@ -77,7 +70,6 @@ CREATE TABLE `vivienda` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- parqueo
 CREATE TABLE `parqueo` (
   `id_parqueo` INT NOT NULL AUTO_INCREMENT,
   `id_zona` INT NOT NULL,
@@ -108,7 +100,6 @@ CREATE TABLE `parqueo` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- registro
 CREATE TABLE `registro` (
   `id_registro` INT NOT NULL AUTO_INCREMENT,
   `persona_visitante` VARCHAR(20) NOT NULL,
@@ -134,7 +125,6 @@ CREATE TABLE `registro` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- estancia
 CREATE TABLE `estancia` (
   `id_estancia` INT NOT NULL AUTO_INCREMENT,
   `vehiculo_placa` VARCHAR(6) NOT NULL,
@@ -155,7 +145,6 @@ CREATE TABLE `estancia` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- nodo_ruta
 CREATE TABLE `nodo_ruta` (
   `id_nodo` INT NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NOT NULL,
@@ -173,7 +162,6 @@ CREATE TABLE `nodo_ruta` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- arista_ruta
 CREATE TABLE `arista_ruta` (
   `id_arista` INT NOT NULL AUTO_INCREMENT,
   `nodo_origen` INT NOT NULL,
@@ -193,7 +181,6 @@ CREATE TABLE `arista_ruta` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- zona_vertice (borde de cada zona, para el teorema de Green)
 CREATE TABLE `zona_vertice` (
   `id_vertice` INT NOT NULL AUTO_INCREMENT,
   `id_zona` INT NOT NULL,
@@ -208,7 +195,6 @@ CREATE TABLE `zona_vertice` (
     ON DELETE CASCADE ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
--- configuracion_parqueadero (medidas del terreno; la vigente es la que se usa)
 CREATE TABLE `configuracion_parqueadero` (
   `id_configuracion` INT NOT NULL AUTO_INCREMENT,
   `ancho_terreno` DOUBLE NOT NULL,
