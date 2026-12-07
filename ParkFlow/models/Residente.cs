@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ParkFlow.models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -18,5 +19,8 @@ namespace ParkFlow.models
             get { return MovilidadReducida ? 0 : 1; }
          
         }
+
+
     }
 }
+

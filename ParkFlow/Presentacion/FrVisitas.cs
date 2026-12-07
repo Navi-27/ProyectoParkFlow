@@ -107,7 +107,10 @@ namespace ParkFlow.Presentacion
             cmbVivienda.DisplayMember = "Texto";
             cmbVivienda.ValueMember = "Id";
             cmbVivienda.DataSource = _viviendas.GetByPersona(documento)
-                .Select(v => new { v.Id, Texto = $"Torre {v.Torre} - Piso {v.Piso} - Apto {v.Apartamento}" })
+                .Select(v => new 
+                { 
+                    v.Id, Texto = $"Torre {v.Torre} - Piso {v.Piso} - Apto {v.Apartamento}" 
+                })
                 .ToList();
             cmbVivienda.SelectedIndex = -1;
 
@@ -333,10 +336,10 @@ namespace ParkFlow.Presentacion
 
                 if (_vehiculos != null && _estancias != null && _parqueaderos != null)
                 {
-                    List<string> placas = _vehiculos.GetAll()
+                    Lista<string> placas = new Lista<string>( _vehiculos.GetAll()
                         .Where(v => v.PersonaDocumento == visita.PersonaVisitante)
                         .Select(v => v.Id)
-                        .ToList();
+                    );
 
                     Estancia? estancia = _estancias.GetActivas().FirstOrDefault(es => placas.Contains(es.VehiculoPlaca));
                     if (estancia != null)
@@ -365,8 +368,6 @@ namespace ParkFlow.Presentacion
                                 }
                             }
                         }
-
-                       
                     }
                 }
 
@@ -378,18 +379,6 @@ namespace ParkFlow.Presentacion
                 Mensajes.Error("No se pudo registrar la salida:", ex, "Visitas");
                 CargarVisitas();
             }
-        }
-
-        private void txtDocumento_Leave(object sender, EventArgs e)
-        {
-            if (_personas == null) return;
-
-            string documento = txtDocumento.Text.Trim();
-            if (documento == "") return;
-
-            if (_personas.GetById(documento) is not Visitante visitante) return;
-
-            MostrarVisitante(visitante);
         }
 
         private void Limpiar()

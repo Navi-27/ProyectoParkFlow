@@ -47,13 +47,28 @@ namespace ParkFlow.Logica
             switch (campo)
             {
                 case "Más recientes":
-                    visitas.Sort((a, b) => b.FechaIngreso.CompareTo(a.FechaIngreso));
+                    visitas.Sort(
+                        (Registro r1, Registro r2) =>
+                        {
+                            return r1.FechaIngreso.CompareTo(r2.FechaIngreso);
+                        }
+                    );
                     break;
                 case "Doc. visitante":
-                    visitas.Sort((a, b) => a.PersonaVisitante.CompareTo(b.PersonaVisitante));
+                    visitas.Sort(
+                        (Registro r1, Registro r2) =>
+                        {
+                            return r1.PersonaVisitante.CompareTo(r2.PersonaVisitante);
+                        }
+                    );
                     break;
                 case "Doc. residente":
-                    visitas.Sort((a, b) => a.PersonaVisitada.CompareTo(b.PersonaVisitada));
+                    visitas.Sort(
+                        (Registro r1, Registro r2) =>
+                        {
+                            return r1.PersonaVisitada.CompareTo(r2.PersonaVisitada);
+                        }
+                    );
                     break;
             }
         }
@@ -63,13 +78,28 @@ namespace ParkFlow.Logica
             switch (campo)
             {
                 case "Más recientes":
-                    estancias.Sort((a, b) => b.FechaLlegada.CompareTo(a.FechaLlegada));
+                    estancias.Sort(
+                        (Estancia e1, Estancia e2) =>
+                        {
+                            return e1.FechaLlegada.CompareTo(e2.FechaLlegada);
+                        }
+                    );
                     break;
                 case "Placa":
-                    estancias.Sort((a, b) => a.VehiculoPlaca.CompareTo(b.VehiculoPlaca));
+                    estancias.Sort(
+                        (Estancia e1, Estancia e2) =>
+                        {
+                            return e1.VehiculoPlaca.CompareTo(e2.VehiculoPlaca);
+                        }
+                    );
                     break;
                 case "Más tiempo":
-                    estancias.Sort((a, b) => b.TiempoOcupado.CompareTo(a.TiempoOcupado));
+                    estancias.Sort(
+                        (Estancia e1, Estancia e2) =>
+                        {
+                            return e1.TiempoOcupado.CompareTo(e2.TiempoOcupado);
+                        }
+                    );
                     break;
             }
         }

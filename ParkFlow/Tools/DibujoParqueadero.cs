@@ -25,8 +25,6 @@ namespace ParkFlow.Tools
             _maxY = maxY;
         }
 
-        public bool Valida => _escala > 0;
-
         public PointF APantalla(Punto p)
         {
             return new PointF((float)(_origenX + (p.X - _minX) * _escala), (float)(_origenY + (_maxY - p.Y) * _escala));
@@ -41,57 +39,7 @@ namespace ParkFlow.Tools
 
     internal static class DibujoParqueadero
     {
-        public static readonly Color ColorResidente = Color.FromArgb(214, 226, 245);
-        public static readonly Color ColorVisitante = Color.FromArgb(253, 230, 190);
-        public static readonly Color ColorMovilidad = Color.FromArgb(40, 90, 170);
         public static readonly Color ColorPasillo = Color.FromArgb(236, 238, 241);
-
-        public static Transformacion TransformacionDe(Rectangle area, Distribucion d, int margen = 36, int arriba = 34)
-        {
-            return new Transformacion(area, 0, 0, d.Parametros.AnchoTerreno, d.Parametros.LargoTerreno, margen, arriba);
-        }
-
-        public static void Dibujar(Graphics g, Rectangle area, Distribucion d, string? mensaje)
-        {
-            Transformacion t = TransformacionDe(area, d);
-            if (!t.Valida) return;
-
-            DibujarTerreno(g, t, d);
-
-            using Font fuente = new Font("Segoe UI", 7.5F);
-            using SolidBrush residente = new SolidBrush(ColorResidente);
-            using SolidBrush visitante = new SolidBrush(ColorVisitante);
-            using SolidBrush movilidad = new SolidBrush(ColorMovilidad);
-            using StringFormat centrado = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-
-            foreach (PlazaGenerada plaza in d.Plazas)
-            {
-                RectangleF r = t.APantalla(plaza.Area);
-                Brush fondo = plaza.Tipo == "MOVILIDAD_REDUCIDA" ? movilidad
-                            : plaza.Tipo == "VISITANTE" ? visitante
-                            : residente;
-                g.FillRectangle(fondo, r);
-                g.DrawRectangle(Pens.Gray, r.X, r.Y, r.Width, r.Height);
-
-                if (r.Width >= 22 && r.Height >= 12)
-                {
-                    g.DrawString(plaza.Codigo, fuente, plaza.Tipo == "MOVILIDAD_REDUCIDA" ? Brushes.White : Brushes.Black, r, centrado);
-                }
-            }
-
-            DibujarLeyenda(g, area, fuente, new (Color, string)[]
-            {
-                (ColorResidente, "Residentes"),
-                (ColorVisitante, "Visitantes"),
-                (ColorMovilidad, "Movilidad reducida"),
-                (ColorPasillo, "Pasillos")
-            });
-
-            if (!string.IsNullOrEmpty(mensaje))
-            {
-                g.DrawString(mensaje, fuente, Brushes.DimGray, area.X + 12, area.Bottom - 22);
-            }
-        }
 
         public static void DibujarTerreno(Graphics g, Transformacion t, Distribucion d)
         {
@@ -125,21 +73,6 @@ namespace ParkFlow.Tools
             using SolidBrush colorEntrada = new SolidBrush(Estilo.Principal);
             g.FillEllipse(colorEntrada, entrada.X - 7, entrada.Y - 7, 14, 14);
             g.DrawString("ENTRADA", fuente, colorEntrada, entrada.X + 9, entrada.Y + 2);
-        }
-
-        public static void DibujarLeyenda(Graphics g, Rectangle area, Font fuente, IEnumerable<(Color Color, string Texto)> items)
-        {
-            float x = area.X + 12;
-            float y = area.Y + 10;
-
-            foreach ((Color color, string texto) in items)
-            {
-                using SolidBrush brocha = new SolidBrush(color);
-                g.FillRectangle(brocha, x, y, 14, 14);
-                g.DrawRectangle(Pens.Gray, x, y, 14, 14);
-                g.DrawString(texto, fuente, Brushes.Black, x + 19, y);
-                x += 19 + g.MeasureString(texto, fuente).Width + 18;
-            }
         }
     }
 }

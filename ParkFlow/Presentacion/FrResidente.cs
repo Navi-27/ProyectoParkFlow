@@ -326,11 +326,6 @@ namespace ParkFlow.Presentacion
             return true;
         }
 
-        private void btnBuscar_Click(object sender, EventArgs e)
-        {
-            CargarResidentes();
-        }
-
         private void txtBuscar_TextChanged(object sender, EventArgs e)
         {
             CargarResidentes();

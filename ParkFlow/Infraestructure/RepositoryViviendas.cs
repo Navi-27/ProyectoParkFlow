@@ -58,11 +58,6 @@ namespace ParkFlow.Infraestructure
            return _repository.GetById(id);
         }
 
-        private List<Vivienda> Consultar(string documento)
-        {
-            return _repository.GetAll().Where(v => v.PersonaDocumento == documento).ToList();
-        }
-
         public IEnumerable<Vivienda> GetByPersona(string documento)
         {
             return _repository.GetAll().Where(v => v.PersonaDocumento == documento).ToList();

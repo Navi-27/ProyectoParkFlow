@@ -78,7 +78,7 @@ namespace ParkFlow
                 return;
             }
 
-            using FrConfiguracion configuracion = new FrConfiguracion(false);
+            using FrConfiguracion configuracion = new FrConfiguracion();
             if (configuracion.ShowDialog(this) != DialogResult.OK)
             {
                 Mensajes.Aviso("El parqueadero quedó sin configurar. Puede hacerlo después desde el Mapa de plazas.", "ParkFlow");

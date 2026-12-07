@@ -181,20 +181,6 @@ CREATE TABLE `arista_ruta` (
     ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE = InnoDB;
 
-CREATE TABLE `zona_vertice` (
-  `id_vertice` INT NOT NULL AUTO_INCREMENT,
-  `id_zona` INT NOT NULL,
-  `orden` INT NOT NULL,
-  `x` DOUBLE NOT NULL,
-  `y` DOUBLE NOT NULL,
-  PRIMARY KEY (`id_vertice`),
-  UNIQUE INDEX `uq_vertice_orden` (`id_zona`, `orden`),
-  CONSTRAINT `fk_vertice_zona`
-    FOREIGN KEY (`id_zona`)
-    REFERENCES `zona` (`id_zona`)
-    ON DELETE CASCADE ON UPDATE NO ACTION
-) ENGINE = InnoDB;
-
 CREATE TABLE `configuracion_parqueadero` (
   `id_configuracion` INT NOT NULL AUTO_INCREMENT,
   `ancho_terreno` DOUBLE NOT NULL,

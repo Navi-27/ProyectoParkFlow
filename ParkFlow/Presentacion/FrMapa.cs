@@ -14,15 +14,12 @@ namespace ParkFlow.Presentacion
         private double LargoPlaza = 5.0;
 
         private RepositoryParqueaderos? _parqueaderos;
-        private RepositoryZonas? _zonas;
-        private RepositoryPersonas? _personas;
         private RepositoryEstancias? _estancias;
         private RepositoryConfiguracion? _configuraciones;
         private Distribucion? _terreno;
 
         private readonly List<(RectangleF Area, Parqueadero Plaza)> _dibujadas = new List<(RectangleF, Parqueadero)>();
         private Parqueadero? _seleccionada;
-        private readonly ToolTip _detalle = new ToolTip();
         private bool _datosCargados;
 
         public FrMapa()
@@ -42,8 +39,6 @@ namespace ParkFlow.Presentacion
                 await Task.Run(() =>
                 {
                     _parqueaderos = RepositoryParqueaderos.GetInstance(new ParqueaderoSqlStore());
-                    _zonas = RepositoryZonas.GetInstance(new ZonasSqlStore());
-                    _personas = RepositoryPersonas.GetInstance(new PersonaSqlStore());
                     _estancias = RepositoryEstancias.GetInstance(new EstanciaSqlStore());
                     _configuraciones = RepositoryConfiguracion.GetInstance(new ConfiguracionSqlStore());
                 });
@@ -83,29 +78,24 @@ namespace ParkFlow.Presentacion
             double largo = vigente?.LargoPlaza ?? 5.0;
             AnchoPlaza = vertical ? largo : ancho;
             LargoPlaza = vertical ? ancho : largo;
-
-            btnConfigurar.Text = _parqueaderos != null && _parqueaderos.GetActivas().Any()
-                ? "Reconfigurar"
-                : "Configurar";
         }
 
         private void btnConfigurar_Click(object sender, EventArgs e)
         {
             if (!Sesion.EsAdmin || _parqueaderos == null || _estancias == null) return;
 
-            bool reconfigurar = _parqueaderos.GetActivas().Any();
-            if (reconfigurar)
+            if (_parqueaderos.GetActivas().Any())
             {
                 int dentro = _estancias.GetActivas().Count();
                 int ocupadas = _parqueaderos.GetActivas().Count(p => !p.Libre);
                 if (dentro > 0 || ocupadas > 0)
                 {
                     Mensajes.Aviso($"Hay {Math.Max(dentro, ocupadas)} vehículos dentro del parqueadero. " +
-                                   "Registre su salida antes de reconfigurar.", "Mapa de plazas");
+                                   "Registre su salida antes de configurar.", "Mapa de plazas");
                     return;
                 }
 
-                if (!Mensajes.Confirmar("Reconfigurar cambia la distribución de todas las plazas y las rutas.\n" +
+                if (!Mensajes.Confirmar("Configurar cambia la distribución de todas las plazas y las rutas.\n" +
                                         "Se cerrarán las demás ventanas abiertas. ¿Desea continuar?", "Mapa de plazas"))
                 {
                     return;
@@ -117,11 +107,10 @@ namespace ParkFlow.Presentacion
                 }
             }
 
-            using FrConfiguracion configuracion = new FrConfiguracion(reconfigurar);
+            using FrConfiguracion configuracion = new FrConfiguracion();
             if (configuracion.ShowDialog(this) == DialogResult.OK)
             {
                 _seleccionada = null;
-                _detalle.Hide(pbMapa);
                 CargarConfiguracion();
                 Actualizar();
             }
@@ -161,30 +150,7 @@ namespace ParkFlow.Presentacion
                     break;
                 }
             }
-            if (_seleccionada == null)
-            {
-                _detalle.Hide(pbMapa);
-            }
-            else
-            {
-                _detalle.Show(TextoDetalle(_seleccionada), pbMapa, e.X + 14, e.Y + 14, 8000);
-            }
             pbMapa.Invalidate();
-        }
-
-        private string TextoDetalle(Parqueadero p)
-        {
-            string estado = p.Libre ? "Libre" : $"Ocupada por {p.VehiculoPlaca}";
-            string zona = _zonas?.GetById(p.IdZona)?.Nombre ?? "";
-            string detalle = $"{p.Codigo} · {zona}\n{NombreTipo(p.Tipo)}\n{estado}";
-
-            if (!string.IsNullOrEmpty(p.PersonaDocumento))
-            {
-                Persona? dueno = _personas?.GetById(p.PersonaDocumento);
-                string nombre = dueno == null ? p.PersonaDocumento : $"{dueno.Nombre} {dueno.Apellido}";
-                detalle += $"\nPlaza fija de {nombre}";
-            }
-            return detalle;
         }
 
         private static string NombreTipo(string tipo)
@@ -253,10 +219,8 @@ namespace ParkFlow.Presentacion
                 return new RectangleF(izquierda, arriba, (float)((x2 - x1) * escala), (float)((y2 - y1) * escala));
             }
 
-            using Font fuenteZona = new Font("Segoe UI", 10F, FontStyle.Bold);
             using Font fuenteCodigo = new Font("Segoe UI", 10F, FontStyle.Bold);
             using Font fuenteTexto = new Font("Segoe UI", 8F);
-            using Pen lapizZona = new Pen(Color.FromArgb(170, 170, 170), 1.5F) { DashStyle = DashStyle.Dash };
             using Pen lapizSeleccion = new Pen(Color.FromArgb(30, 90, 200), 4);
             using SolidBrush brochaLibre = new SolidBrush(Color.FromArgb(120, 200, 140));
             using SolidBrush brochaOcupada = new SolidBrush(Color.FromArgb(230, 120, 110));
@@ -267,19 +231,6 @@ namespace ParkFlow.Presentacion
             {
                 Transformacion t = new Transformacion(pbMapa.ClientRectangle, minX, minY, maxX, maxY, margen, altoLeyenda);
                 DibujoParqueadero.DibujarTerreno(g, t, _terreno);
-            }
-
-            foreach (IGrouping<int, Parqueadero> grupo in _terreno == null ? plazas.GroupBy(p => p.IdZona) : Enumerable.Empty<IGrouping<int, Parqueadero>>())
-            {
-                RectangleF r = APantalla(
-                    grupo.Min(p => p.CoordX) - AnchoPlaza / 2 - bordeZona / 2,
-                    grupo.Min(p => p.CoordY) - LargoPlaza / 2 - bordeZona / 2,
-                    grupo.Max(p => p.CoordX) + AnchoPlaza / 2 + bordeZona / 2,
-                    grupo.Max(p => p.CoordY) + LargoPlaza / 2 + bordeZona / 2);
-                g.DrawRectangle(lapizZona, r.X, r.Y, r.Width, r.Height);
-
-                string nombreZona = _zonas?.GetById(grupo.Key)?.Nombre ?? $"Zona {grupo.Key}";
-                g.DrawString(nombreZona, fuenteZona, Brushes.DimGray, r.X, r.Y - 22);
             }
 
             foreach (Parqueadero p in plazas)

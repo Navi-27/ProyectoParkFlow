@@ -66,24 +66,6 @@ namespace ParkFlow.Infraestructure
             _repository.Commit();
         }
 
-        public Usuario Registrar(Empleado empleado, string nombreUsuario, string clave, RolUsuario rol)
-        {
-            Usuario usuario = Usuario.Create();
-            usuario.PersonaDocumento = empleado.Id;
-            usuario.NombreUsuario = nombreUsuario;
-            usuario.Password = Seguridad.HashPassword(clave);
-            usuario.Rol = rol;
-
-            Add(usuario);
-            return usuario;
-        }
-
-        public void CambiarClave(Usuario usuario, string nuevaClave)
-        {
-            usuario.Password = Seguridad.HashPassword(nuevaClave);
-            Update(usuario);
-        }
-
         public Usuario? GetByNombreUsuario(string nombreUsuario)
         {
             return _repository.GetAll().FirstOrDefault(u =>

@@ -78,6 +78,7 @@ namespace ParkFlow.Logica
         public const string Horizontal = "HORIZONTAL";
         public const string Vertical = "VERTICAL";
         private const double Tolerancia = 1e-9;
+        private const int MaximoPorFila = 10;
 
         public static Distribucion Generar(ParametrosDistribucion p)
         {
@@ -211,9 +212,7 @@ namespace ParkFlow.Logica
             int total = d.Plazas.Count;
             int movilidad = d.Parametros.PlazasPorMovilidad <= 0 ? 0
                 : (int)Math.Ceiling(total / (double)d.Parametros.PlazasPorMovilidad);
-            int visitantes = (int)Math.Round(total * d.Parametros.PorcentajeVisitantes / 100, MidpointRounding.AwayFromZero);
             movilidad = Math.Min(movilidad, total);
-            visitantes = Math.Min(visitantes, total - movilidad);
 
             List<PlazaGenerada> porCercania = d.Plazas
                 .OrderBy(x => x.Distancia)
@@ -223,7 +222,7 @@ namespace ParkFlow.Logica
             for (int i = 0; i < porCercania.Count; i++)
             {
                 porCercania[i].Tipo = i < movilidad ? "MOVILIDAD_REDUCIDA"
-                                    : i < movilidad + visitantes ? "VISITANTE"
+                                    : porCercania[i].Codigo.StartsWith("B") ? "VISITANTE"
                                     : "RESIDENTE";
             }
         }
@@ -239,7 +238,7 @@ namespace ParkFlow.Logica
         {
             if (p.AnchoPlaza <= 0) return 0;
             double disponible = ancho - p.AnchoPasillo;
-            return disponible <= 0 ? 0 : (int)Math.Floor(disponible / p.AnchoPlaza + Tolerancia);
+            return disponible <= 0 ? 0 : Math.Min(MaximoPorFila, (int)Math.Floor(disponible / p.AnchoPlaza + Tolerancia));
         }
 
         private static List<(double Desde, double Hasta, int Pasillo)> FilasQueCaben(ParametrosDistribucion p, double largo)
@@ -250,7 +249,7 @@ namespace ParkFlow.Logica
             if (plaza <= 0 || c <= 0) return filas;
 
             double bloque = 2 * plaza + c;
-            int bloques = (int)Math.Floor(largo / bloque + Tolerancia);
+            int bloques = Math.Min(1, (int)Math.Floor(largo / bloque + Tolerancia));
             for (int k = 0; k < bloques; k++)
             {
                 double y0 = k * bloque;
@@ -259,7 +258,7 @@ namespace ParkFlow.Logica
             }
 
             double sobrante = largo - bloques * bloque;
-            if (sobrante + Tolerancia >= c + plaza)
+            if (bloques == 0 && sobrante + Tolerancia >= c + plaza)
             {
                 double y0 = bloques * bloque;
                 filas.Add((y0 + c, y0 + c + plaza, bloques));

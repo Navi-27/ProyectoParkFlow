@@ -39,43 +39,6 @@ namespace ParkFlow.Persistence
             }
         }
 
-        public override IEnumerable<Zona> LoadAll()
-        {
-            Lista<Zona> zonas = new Lista<Zona>(base.LoadAll());
-
-            try
-            {
-                CargarVertices(zonas);
-            }
-            catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.NoSuchTable)
-            {
-            }
-
-            return zonas;
-        }
-
-        private static void CargarVertices(Lista<Zona> zonas)
-        {
-            using (MySqlConnection con = Database.CreateConnection())
-            {
-                con.Open();
-                using (MySqlCommand cmd = new MySqlCommand("SELECT id_zona, x, y FROM zona_vertice ORDER BY id_zona, orden", con))
-                using (MySqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        int idZona = reader.GetInt32(reader.GetOrdinal("id_zona"));
-                        Zona? zona = zonas.FirstOrDefault(z => z.Id == idZona);
-                        if (zona == null) continue;
-
-                        zona.Vertices.Add(new Punto(
-                            reader.GetDouble(reader.GetOrdinal("x")),
-                            reader.GetDouble(reader.GetOrdinal("y"))));
-                    }
-                }
-            }
-        }
-
         protected override Zona Map(MySqlDataReader reader)
         {
             Zona zona = Zona.Create();

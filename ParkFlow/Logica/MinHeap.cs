@@ -45,12 +45,6 @@
             }
         }
 
-        public (T Valor, double Prioridad) VerMinimo()
-        {
-            if (EstaVacia) throw new InvalidOperationException("La cola de prioridad está vacía.");
-            return (_valores[0], _prioridades[0]);
-        }
-
         public (T Valor, double Prioridad) ExtraerMinimo()
         {
             if (EstaVacia) throw new InvalidOperationException("La cola de prioridad está vacía.");

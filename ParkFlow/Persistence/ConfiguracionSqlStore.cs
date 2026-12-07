@@ -44,18 +44,6 @@ namespace ParkFlow.Persistence
             }
         }
 
-        public override IEnumerable<ConfiguracionParqueadero> LoadAll()
-        {
-            try
-            {
-                return base.LoadAll();
-            }
-            catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.NoSuchTable)
-            {
-                return new List<ConfiguracionParqueadero>();
-            }
-        }
-
         protected override ConfiguracionParqueadero Map(MySqlDataReader reader)
         {
             ConfiguracionParqueadero c = ConfiguracionParqueadero.Create();
@@ -166,16 +154,6 @@ namespace ParkFlow.Persistence
                 cmd.Parameters.AddWithValue("@largo", config.LargoTerreno);
                 cmd.Parameters.AddWithValue("@id", idZona);
                 cmd.ExecuteNonQuery();
-            }
-
-            try
-            {
-                using MySqlCommand cmd = comando("DELETE FROM zona_vertice WHERE id_zona = @id;");
-                cmd.Parameters.AddWithValue("@id", idZona);
-                cmd.ExecuteNonQuery();
-            }
-            catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.NoSuchTable)
-            {
             }
 
             return idZona;

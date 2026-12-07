@@ -5,7 +5,8 @@ namespace ParkFlow.DynamicStructure
     internal class NodoArbol
     {
         public Vehiculo Vehiculo;
-        public NodoArbol? Izquierdo, Derecho;
+        public NodoArbol? Izquierdo;
+        public NodoArbol ? Derecho;
 
         public NodoArbol(Vehiculo v)
         {

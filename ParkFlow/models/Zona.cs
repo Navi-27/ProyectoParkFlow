@@ -13,15 +13,12 @@ namespace ParkFlow.models
         public double Ancho { get; set; }
         public double Largo { get; set; }
 
-        public List<Punto> Vertices { get; set; }
-
         private Zona()
         {
             Id = 0;
             Nombre = string.Empty;
             Ancho = 0;
             Largo = 0;
-            Vertices = new List<Punto>();
         }
 
         public static Zona Create()
@@ -32,21 +29,6 @@ namespace ParkFlow.models
         public double Area
         {
             get { return Geometria.AreaRectangulo(Ancho, Largo); }
-        }
-
-        public bool TieneVertices
-        {
-            get { return Vertices.Count >= 3; }
-        }
-
-        public double AreaReal
-        {
-            get { return TieneVertices ? Geometria.AreaPoligono(Vertices) : Area; }
-        }
-
-        public int CapacidadEstimada
-        {
-            get { return Geometria.Capacidad(AreaReal); }
         }
     }
 }

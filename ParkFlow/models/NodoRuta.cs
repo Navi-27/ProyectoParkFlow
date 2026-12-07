@@ -31,10 +31,5 @@ namespace ParkFlow.models
         {
             get { return new Punto(CoordX, CoordY); }
         }
-
-        public bool EsPlaza
-        {
-            get { return IdParqueo.HasValue; }
-        }
     }
 }

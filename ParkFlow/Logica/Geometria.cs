@@ -22,20 +22,6 @@
             return ancho * largo;
         }
 
-        public static double AreaPoligono(IList<Punto> vertices)
-        {
-            if (vertices.Count < 3) return 0;
-
-            double suma = 0;
-            for (int i = 0; i < vertices.Count; i++)
-            {
-                Punto a = vertices[i];
-                Punto b = vertices[(i + 1) % vertices.Count];
-                suma += a.X * b.Y - b.X * a.Y;
-            }
-            return Math.Abs(suma) / 2;
-        }
-
         public static double AreaBajoCurva(Func<double, double> f, double a, double b, int n = 100)
         {
             if (n % 2 != 0) n++;

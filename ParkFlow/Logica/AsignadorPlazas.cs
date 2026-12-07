@@ -7,7 +7,6 @@ namespace ParkFlow.Logica
         private readonly Grafo _grafo = new Grafo();
         private readonly Dictionary<int, NodoRuta> _nodos = new Dictionary<int, NodoRuta>();
         private readonly Dictionary<int, NodoRuta> _nodoPorPlaza = new Dictionary<int, NodoRuta>();
-        private readonly List<Tramo> _tramos = new List<Tramo>();
         private readonly ResultadoDijkstra? _rutas;
 
         public NodoRuta? Entrada { get; }
@@ -31,7 +30,6 @@ namespace ParkFlow.Logica
 
                 double peso = Geometria.Distancia(origen.Posicion, destino.Posicion);
                 _grafo.AgregarArista(origen.Id, destino.Id, peso, arista.Bidireccional);
-                _tramos.Add(new Tramo(origen, destino, peso, arista.Distancia));
             }
 
             Entrada = _nodos.Values.FirstOrDefault(n => n.Tipo == "ENTRADA");
@@ -39,26 +37,6 @@ namespace ParkFlow.Logica
             {
                 _rutas = Dijkstra.Calcular(_grafo, Entrada.Id);
             }
-        }
-
-        public bool TieneGrafo
-        {
-            get { return _rutas != null; }
-        }
-
-        public Grafo Grafo
-        {
-            get { return _grafo; }
-        }
-
-        public IEnumerable<NodoRuta> Nodos
-        {
-            get { return _nodos.Values; }
-        }
-
-        public IEnumerable<Tramo> Tramos
-        {
-            get { return _tramos; }
         }
 
         public double DistanciaHasta(Parqueadero plaza)
@@ -165,22 +143,6 @@ namespace ParkFlow.Logica
         public string PlazaTexto
         {
             get { return TieneRuta ? $"{Plaza.Codigo} ({Distancia:0.00} m)" : Plaza.Codigo; }
-        }
-    }
-
-    internal class Tramo
-    {
-        public NodoRuta Origen { get; }
-        public NodoRuta Destino { get; }
-        public double Peso { get; }
-        public double DistanciaGuardada { get; }
-
-        public Tramo(NodoRuta origen, NodoRuta destino, double peso, double distanciaGuardada)
-        {
-            Origen = origen;
-            Destino = destino;
-            Peso = peso;
-            DistanciaGuardada = distanciaGuardada;
         }
     }
 }
