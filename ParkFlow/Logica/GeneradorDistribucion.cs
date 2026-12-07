@@ -177,7 +177,7 @@ namespace ParkFlow.Logica
                     PlazaGenerada plaza = new PlazaGenerada
                     {
                         IdTemporal = idPlaza++,
-                        Codigo = $"{letra}-{i + 1:00}",
+                        Codigo = $"{letra}-{(f / 2) * porFila + i + 1:00}",
                         Area = RectGlobal(u1, filas[f].Desde, u1 + p.AnchoPlaza, filas[f].Hasta)
                     };
                     d.Plazas.Add(plaza);
@@ -248,7 +248,7 @@ namespace ParkFlow.Logica
             if (plaza <= 0 || c <= 0) return filas;
 
             double bloque = 2 * plaza + c;
-            int bloques = Math.Min(1, (int)Math.Floor(largo / bloque + Tolerancia));
+            int bloques = (int)Math.Floor(largo / bloque + Tolerancia);
             for (int k = 0; k < bloques; k++)
             {
                 double y0 = k * bloque;
@@ -257,7 +257,7 @@ namespace ParkFlow.Logica
             }
 
             double sobrante = largo - bloques * bloque;
-            if (bloques == 0 && sobrante + Tolerancia >= c + plaza)
+            if (sobrante + Tolerancia >= c + plaza)
             {
                 double y0 = bloques * bloque;
                 filas.Add((y0 + c, y0 + c + plaza, bloques));
@@ -282,15 +282,7 @@ namespace ParkFlow.Logica
 
         private static string LetraFila(int indice)
         {
-            string letra = string.Empty;
-            indice++;
-            while (indice > 0)
-            {
-                indice--;
-                letra = (char)('A' + indice % 26) + letra;
-                indice /= 26;
-            }
-            return letra;
+            return indice % 2 == 0 ? "A" : "B";
         }
     }
 }
