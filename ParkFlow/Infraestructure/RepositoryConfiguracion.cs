@@ -1,4 +1,5 @@
 ﻿using ParkFlow.Contracts;
+using ParkFlow.DynamicStructure;
 using ParkFlow.Logica;
 using ParkFlow.models;
 using ParkFlow.Persistence;
@@ -63,9 +64,9 @@ namespace ParkFlow.Infraestructure
             return _repository.GetAll().LastOrDefault(c => c.Vigente);
         }
 
-        public List<string> Aplicar(ConfiguracionParqueadero config, Distribucion distribucion)
+        public Lista<string> Aplicar(ConfiguracionParqueadero config, Distribucion distribucion)
         {
-            List<string> sinPlaza = _store.Aplicar(config, distribucion);
+            Lista<string> sinPlaza = new Lista<string>( _store.Aplicar(config, distribucion));
             _repository.Recargar();
             return sinPlaza;
         }

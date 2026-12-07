@@ -23,8 +23,8 @@ namespace ParkFlow.Presentacion
         private int? _idEstanciaSeleccionada;
         private AsignadorPlazas? _asignador;
         private ArbolPlacas _arbol = new ArbolPlacas();
-
         private RepositoryRegistros? _registro;
+
         private void FrPorteria_Load(object sender, EventArgs e)
         {
             try
@@ -110,7 +110,6 @@ namespace ParkFlow.Presentacion
                 })
                 .ToList();
             dgvDentro.ClearSelection();
-
         }
 
         private void CargarContadores()
@@ -125,7 +124,6 @@ namespace ParkFlow.Presentacion
             lblLibres.Text = libres.ToString();
             lblOcupadas.Text = ocupadas.ToString();
             lblOcupacion.Text = $"{porcentaje:0} %";
-
         }
 
         private void btnRegistrarIngreso_Click(object sender, EventArgs e)
@@ -189,7 +187,6 @@ namespace ParkFlow.Presentacion
                 CargarVehiculos();
                 CargarContadores();
             }
-
         }
 
         private void txtBuscar_TextChanged(object sender, EventArgs e)

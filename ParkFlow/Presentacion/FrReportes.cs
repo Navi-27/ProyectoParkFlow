@@ -79,12 +79,12 @@ namespace ParkFlow.Presentacion
             }
             );
             if (lstReportes.Text != "Vehículos") return;
+
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
-
-            dgvReporte
-                .Columns["TipoDueño"]?.HeaderText = "Tipo de Dueño";
+            dgvReporte.Columns["TipoDueño"]?.HeaderText = "Tipo de Dueño";
             dgvReporte.Columns["DocDueño"]?.HeaderText = "Doc. Dueño";
+
             lblTitulo1.Text = "Total de Vehículos";
             lblTitulo2.Text = "Total de Carros";
             lblTitulo3.Text = "Total de Motos";
@@ -117,14 +117,13 @@ namespace ParkFlow.Presentacion
                          PlazaFija = p.PersonaDocumento == "" ? "VACÍA" : p.PersonaDocumento,
                      })
                       .ToList();
-
-
             });
             if (lstReportes.Text != "Ocupación de plazas") return;
+
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
-
             dgvReporte.Columns["PlazaFija"]?.HeaderText = "Plaza fija de";
+
             lblTitulo1.Text = "Total Plazas";
             lblTitulo2.Text = "Ocupadas";
             lblTitulo3.Text = "Libres";
@@ -164,16 +163,16 @@ namespace ParkFlow.Presentacion
                       MovilidadReducida = (r.MovilidadReducida) ? "SI" : "NO"
                   })
                   .ToList();
-
             });
 
             if (lstReportes.Text != "Residentes") return;
+
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
-
             dgvReporte.Columns["PlazaFija"]?.HeaderText = "Plaza fija";
             dgvReporte.Columns["CantVehiculos"]?.HeaderText = "Cantidad de Vehiculos";
             dgvReporte.Columns["MovilidadReducida"]?.HeaderText = "Movilidad Reducida";
+
             lblTitulo1.Text = "Total de Residentes";
             lblTitulo2.Text = "Residentes con Vehículos";
             lblTitulo3.Text = "Residentes Plaza Fija";
@@ -219,11 +218,12 @@ namespace ParkFlow.Presentacion
                    .ToList();
             });
             if (lstReportes.Text != "Visitas") return;
+
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
-
             dgvReporte.Columns["PersonaVisitada"]?.HeaderText = "Persona Visitada";
             dgvReporte.Columns["TiempoPromedio"]?.HeaderText = "Tiempo promedio Visitas";
+
             lblTitulo1.Text = "Total de visitas";
             lblTitulo2.Text = "Visitas Activas";
             lblTitulo3.Text = "Visitas Hoy";
@@ -269,13 +269,14 @@ namespace ParkFlow.Presentacion
             });
 
             if (lstReportes.Text != "Movimientos de portería") return;
+
             dgvReporte.DataSource = null;
             dgvReporte.DataSource = datos;
-
             dgvReporte.Columns["VecesEntro"]?.HeaderText = "Veces que Entro";
             dgvReporte.Columns["TiempoTotal"]?.HeaderText = "Tiempo Total Ocupación";
             dgvReporte.Columns["TiempoPromedio"]?.HeaderText = "Promedio Tiempo Ocupado";
             dgvReporte.Columns["UltimaEntrada"]?.HeaderText = "Ultima Entrada";
+
             lblTitulo1.Text = "Total Movimientos Portería";
             lblTitulo2.Text = "Entradas Hoy";
             lblTitulo3.Text = "Vehículos Dentro";

@@ -50,7 +50,7 @@ namespace ParkFlow.Logica
                     visitas.Sort(
                         (Registro r1, Registro r2) =>
                         {
-                            return r1.FechaIngreso.CompareTo(r2.FechaIngreso);
+                            return r2.FechaIngreso.CompareTo(r1.FechaIngreso);
                         }
                     );
                     break;
@@ -81,7 +81,7 @@ namespace ParkFlow.Logica
                     estancias.Sort(
                         (Estancia e1, Estancia e2) =>
                         {
-                            return e1.FechaLlegada.CompareTo(e2.FechaLlegada);
+                            return e2.FechaLlegada.CompareTo(e1.FechaLlegada);
                         }
                     );
                     break;
@@ -97,7 +97,7 @@ namespace ParkFlow.Logica
                     estancias.Sort(
                         (Estancia e1, Estancia e2) =>
                         {
-                            return e1.TiempoOcupado.CompareTo(e2.TiempoOcupado);
+                            return e2.TiempoOcupado.CompareTo(e1.TiempoOcupado);
                         }
                     );
                     break;

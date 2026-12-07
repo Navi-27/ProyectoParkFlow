@@ -21,8 +21,8 @@ namespace ParkFlow.models
         private ConfiguracionParqueadero()
         {
             Id = 0;
-            AnchoTerreno = 30;
-            LargoTerreno = 40;
+            AnchoTerreno = 31;
+            LargoTerreno = 18;
             AnchoPlaza = 2.5;
             LargoPlaza = 5;
             AnchoPasillo = 6;

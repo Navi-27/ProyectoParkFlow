@@ -1,4 +1,5 @@
-﻿﻿using MySqlConnector;
+﻿using MySqlConnector;
+using ParkFlow.DynamicStructure;
 using ParkFlow.Infraestructure;
 using ParkFlow.Logica;
 using ParkFlow.models;
@@ -74,7 +75,7 @@ namespace ParkFlow.Presentacion
             try
             {
                 UseWaitCursor = true;
-                List<string> sinPlaza = RepositoryConfiguracion.GetInstance(new ConfiguracionSqlStore())
+                Lista<string> sinPlaza = RepositoryConfiguracion.GetInstance(new ConfiguracionSqlStore())
                     .Aplicar(ConfiguracionParqueadero.Desde(d), d);
 
                 RepositoryParqueaderos.GetInstance(new ParqueaderoSqlStore()).Recargar();

@@ -4,8 +4,8 @@ namespace ParkFlow.Logica
 {
     internal class ParametrosDistribucion
     {
-        public double AnchoTerreno { get; set; } = 30;
-        public double LargoTerreno { get; set; } = 40;
+        public double AnchoTerreno { get; set; } = 31;
+        public double LargoTerreno { get; set; } = 18;
         public double AnchoPlaza { get; set; } = 2.5;
         public double LargoPlaza { get; set; } = 5;
         public double AnchoPasillo { get; set; } = 6;
@@ -78,7 +78,6 @@ namespace ParkFlow.Logica
         public const string Horizontal = "HORIZONTAL";
         public const string Vertical = "VERTICAL";
         private const double Tolerancia = 1e-9;
-        private const int MaximoPorFila = 10;
 
         public static Distribucion Generar(ParametrosDistribucion p)
         {
@@ -238,7 +237,7 @@ namespace ParkFlow.Logica
         {
             if (p.AnchoPlaza <= 0) return 0;
             double disponible = ancho - p.AnchoPasillo;
-            return disponible <= 0 ? 0 : Math.Min(MaximoPorFila, (int)Math.Floor(disponible / p.AnchoPlaza + Tolerancia));
+            return disponible <= 0 ? 0 : (int)Math.Floor(disponible / p.AnchoPlaza + Tolerancia);
         }
 
         private static List<(double Desde, double Hasta, int Pasillo)> FilasQueCaben(ParametrosDistribucion p, double largo)

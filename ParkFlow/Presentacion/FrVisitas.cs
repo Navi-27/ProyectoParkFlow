@@ -55,7 +55,10 @@ namespace ParkFlow.Presentacion
             string texto = txtBuscar.Text.Trim();
 
             Lista<Registro> visitas = new Lista<Registro>(_registros.GetAll()
-                .Where(r => r.PersonaVisitante.Contains(texto) || r.PersonaVisitada.Contains(texto)));
+                .Where(r => r.PersonaVisitante.Contains(texto)
+                         || r.PersonaVisitada.Contains(texto)
+                         || NombreDe(r.PersonaVisitante).Contains(texto, StringComparison.OrdinalIgnoreCase)
+                         || NombreDe(r.PersonaVisitada).Contains(texto, StringComparison.OrdinalIgnoreCase)));
 
             if (cmbOrdenar.SelectedItem != null)
             {
@@ -69,9 +72,9 @@ namespace ParkFlow.Presentacion
                 {
                     r.Id,
                     r.PersonaVisitante,
-                    NombreVisitante = _personas.GetById(r.PersonaVisitante)?.Nombre + " " + _personas.GetById(r.PersonaVisitante)?.Apellido,
+                    NombreVisitante = NombreDe(r.PersonaVisitante),
                     r.PersonaVisitada,
-                    NombreVisitado = _personas.GetById(r.PersonaVisitada)?.Nombre + " " + _personas.GetById(r.PersonaVisitada)?.Apellido,
+                    NombreVisitado = NombreDe(r.PersonaVisitada),
                     r.IdVivienda,
                     r.FechaIngreso,
                     r.FechaSalida,
@@ -79,6 +82,12 @@ namespace ParkFlow.Presentacion
                 })
                 .ToList();
             dgvVisitas.ClearSelection();
+        }
+
+        private string NombreDe(string documento)
+        {
+            Persona? persona = _personas?.GetById(documento);
+            return persona == null ? "" : persona.Nombre + " " + persona.Apellido;
         }
 
         private void CargarResidentes()
@@ -408,7 +417,5 @@ namespace ParkFlow.Presentacion
             CargarVisitas();
         }
 
-       
-       
     }
 }
