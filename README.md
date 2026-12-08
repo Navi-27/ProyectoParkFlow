@@ -84,7 +84,7 @@ Estructuras de datos y algoritmos propios:
 | `ArbolPlacas` | Árbol binario de búsqueda para encontrar un vehículo por su placa en portería |
 | `MinHeap<T>` | Montículo binario mínimo usado como cola de prioridad |
 | `Grafo` y `Dijkstra` | Rutas desde la entrada a cada plaza, O((V + E) log V) |
-| `GeneradorDistribucion` | Acomoda las plazas en el terreno y asigna los tipos por cercanía a la entrada |
+| `GeneradorDistribucion` | Acomoda las plazas en filas A (residentes) y B (visitantes) y reserva las más cercanas a la entrada para movilidad reducida |
 
 ## Estructura del proyecto
 
@@ -107,13 +107,13 @@ ProyectoParkFlow/
 
 ## Base de datos
 
-La base `proyecto_integrador` tiene 12 tablas con motor InnoDB.
+La base `proyecto_integrador` tiene 11 tablas con motor InnoDB.
 
 ![Modelo entidad-relación](docs/img/modelo_er.png)
 
 | Script | Uso |
 |---|---|
-| `db/parkflow_schema.sql` | Crea la base y las 12 tablas (borra la base si ya existe) |
+| `db/parkflow_schema.sql` | Crea la base y las 11 tablas (borra la base si ya existe) |
 | `db/parkflow_datos_prueba.sql` | Datos de prueba con zonas, plazas y rutas |
 | `db/parkflow_datos_iniciales.sql` | Datos sin plazas, para configurar el parqueadero desde la aplicación |
 | `db/migracion_*.sql` | Actualizan una base existente sin borrar sus datos |
